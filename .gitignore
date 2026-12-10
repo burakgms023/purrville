@@ -1,0 +1,7 @@
+node_modules
+dist
+android/keystore.properties
+*.jks
+
+.env
+voice-samples/

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="860" viewBox="0 0 400 860">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6a3fd6"/><stop offset=".35" stop-color="#9257e6"/><stop offset=".55" stop-color="#cc6fd8"/><stop offset=".72" stop-color="#ff9ccb"/><stop offset=".85" stop-color="#ffd1e6"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff6c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c4" stop-opacity="0"/></radialGradient>
+    <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8ecc8"/><stop offset="1" stop-color="#86dfb2"/></linearGradient>
+    <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd6a4"/><stop offset="1" stop-color="#4cc490"/></linearGradient>
+    <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fbf87"/><stop offset="1" stop-color="#2ea878"/></linearGradient>
+    <g id="cloud" fill="#fff">
+      <ellipse cx="0" cy="10" rx="38" ry="14"/><circle cx="-14" cy="2" r="16"/><circle cx="10" cy="-4" r="20"/><circle cx="28" cy="6" r="12"/>
+    </g>
+    <g id="tree">
+      <rect x="-3" y="0" width="6" height="16" rx="2" fill="#8a5a2b"/>
+      <circle cx="0" cy="-6" r="14" fill="#2f8f3a"/><circle cx="-6" cy="-10" r="6" fill="#43a64b" opacity=".8"/>
+    </g>
+    <g id="pine">
+      <rect x="-2.5" y="4" width="5" height="10" fill="#7a4e25"/>
+      <path d="M0-26L13 6H-13z" fill="#2b7d38"/><path d="M0-26L6-10H-6z" fill="#3f9a48"/>
+    </g>
+  </defs>
+
+  <rect width="400" height="860" fill="url(#sky)"/>
+  <circle cx="330" cy="120" r="110" fill="url(#glow)"/>
+  <circle cx="330" cy="120" r="34" fill="#ffd43b"/>
+  <circle cx="330" cy="120" r="26" fill="#ffe066"/>
+
+  <!-- drifting clouds -->
+  <g opacity=".95">
+    <use xlink:href="#cloud" transform="translate(70 90) scale(1.1)"><animateTransform attributeName="transform" type="translate" values="-80 90;480 90" dur="90s" repeatCount="indefinite" additive="replace"/></use>
+    <use xlink:href="#cloud" transform="translate(260 210) scale(.8)"><animateTransform attributeName="transform" type="translate" values="200 200;480 200;-80 200;200 200" keyTimes="0;.5;.5001;1" dur="110s" repeatCount="indefinite"/></use>
+    <use xlink:href="#cloud" opacity=".8"><animateTransform attributeName="transform" type="translate" values="40 330;480 330;-80 330;40 330" keyTimes="0;.8;.8001;1" dur="140s" repeatCount="indefinite"/></use>
+  </g>
+
+  <!-- birds -->
+  <g fill="none" stroke="#5a2a8a" stroke-width="2" stroke-linecap="round" opacity=".55">
+    <path d="M120 170q6-6 12 0q6-6 12 0"/><path d="M150 150q5-5 10 0q5-5 10 0"/>
+  </g>
+
+  <!-- far hills -->
+  <path d="M0 560Q70 500 150 535T300 520T400 530V860H0Z" fill="url(#h1)"/>
+  <g transform="translate(0 0)">
+    <use xlink:href="#pine" transform="translate(40 540) scale(.6)"/><use xlink:href="#pine" transform="translate(56 534) scale(.7)"/>
+    <use xlink:href="#pine" transform="translate(370 528) scale(.6)"/>
+    <!-- windmill -->
+    <g transform="translate(240 470)">
+      <path d="M-9 60L-6 0H6L9 60Z" fill="#f1f3f5"/><path d="M-8 0L0-10L8 0Z" fill="#e03131"/>
+      <g transform="translate(0 -2)">
+        <g fill="#fff" stroke="#ced4da">
+          <rect x="-2" y="-30" width="4" height="30"/><rect x="-2" y="0" width="4" height="30"/>
+          <rect x="-30" y="-2" width="30" height="4"/><rect x="0" y="-2" width="30" height="4"/>
+        </g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite" additive="sum"/>
+      </g>
+      <circle cx="0" cy="-2" r="3" fill="#868e96"/>
+    </g>
+  </g>
+
+  <!-- middle hills with houses -->
+  <path d="M0 640Q110 575 220 615T400 600V860H0Z" fill="url(#h2)"/>
+  <g>
+    <!-- red house -->
+    <g transform="translate(70 600)">
+      <rect x="-20" y="-24" width="40" height="30" fill="#fff4e6"/><path d="M-25-22L0-44L25-22Z" fill="#e8590c"/>
+      <rect x="-5" y="-8" width="10" height="14" rx="2" fill="#a0522d"/><rect x="-16" y="-18" width="8" height="8" fill="#74c0fc"/><rect x="8" y="-18" width="8" height="8" fill="#74c0fc"/>
+      <rect x="10" y="-44" width="6" height="12" fill="#c2410c"/>
+    </g>
+    <!-- yellow house -->
+    <g transform="translate(150 610)">
+      <rect x="-16" y="-22" width="32" height="28" fill="#ffd43b"/><path d="M-20-20L0-38L20-20Z" fill="#7048e8"/>
+      <rect x="-4" y="-8" width="8" height="14" rx="2" fill="#5c3d1e"/><circle cx="0" cy="-27" r="4" fill="#d0ebff"/>
+    </g>
+    <!-- pizza shop -->
+    <g transform="translate(300 598)">
+      <rect x="-26" y="-30" width="52" height="36" fill="#fff"/><path d="M-30-28L0-50L30-28Z" fill="#c92a2a"/>
+      <path d="M-26-26h52v8h-52z" fill="#ff8787"/><path d="M-26-26h8v8h-8zM-10-26h8v8h-8zM6-26h8v8h-8zM22-26h4v8h-4z" fill="#fff"/>
+      <rect x="-20" y="-12" width="16" height="12" fill="#74c0fc"/><rect x="4" y="-14" width="12" height="20" rx="2" fill="#8a5a2b"/>
+      <circle cx="0" cy="-38" r="7" fill="#ffa94d"/><circle cx="0" cy="-38" r="5" fill="#ffd43b"/><circle cx="-2" cy="-39" r="1.4" fill="#c92a2a"/><circle cx="2" cy="-36" r="1.4" fill="#c92a2a"/>
+    </g>
+    <use xlink:href="#tree" transform="translate(108 610)"/><use xlink:href="#tree" transform="translate(205 612) scale(1.1)"/>
+    <use xlink:href="#tree" transform="translate(355 600) scale(.9)"/>
+  </g>
+
+  <!-- front hill -->
+  <path d="M0 735Q120 690 250 715T400 705V860H0Z" fill="url(#h3)"/>
+  <path d="M170 860Q190 790 260 760T400 742V760Q330 770 290 790T215 860Z" fill="#ffe3c2" opacity=".9"/>
+  <use xlink:href="#tree" transform="translate(30 725) scale(1.4)"/><use xlink:href="#pine" transform="translate(372 712) scale(1.2)"/>
+  <!-- flowers -->
+  <g>
+    <circle cx="70" cy="780" r="3.5" fill="#ff8fab"/><circle cx="96" cy="796" r="3" fill="#fff"/><circle cx="130" cy="770" r="3.5" fill="#ffd43b"/>
+    <circle cx="50" cy="820" r="3" fill="#ffd43b"/><circle cx="120" cy="830" r="3.5" fill="#ff8fab"/><circle cx="330" cy="810" r="3" fill="#fff"/>
+    <circle cx="360" cy="836" r="3.5" fill="#ff8fab"/><circle cx="300" cy="840" r="3" fill="#ffd43b"/>
+  </g>
+</svg>

@@ -4,69 +4,241 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Purrville – Privacy Policy / Gizlilik Politikası</title>
+<meta name="description" content="Purrville collects no personal data: no ads, no purchases, no tracking. Privacy policy for parents.">
+<!-- no external fonts, scripts or images: this page itself loads nothing from third parties -->
 <style>
-  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.6; color: #2b1a3d; }
-  h1 { font-size: 28px; margin-bottom: 4px; }
-  h2 { font-size: 20px; margin-top: 32px; }
-  .muted { color: #6b5b7b; font-size: 14px; }
-  hr { border: 0; border-top: 1px solid #e6dcef; margin: 40px 0; }
+  :root { --ink: #2b1a3d; --muted: #6b5b7b; --line: #ece3f5; --purple: #7b4dff; --pink: #ff8fb5; --yellow: #ffd23f; --mint: #38d9c5; --bg: #faf7ff; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16.5px; }
+  a { color: var(--purple); }
+  .hero { background: linear-gradient(160deg, #7b4dff 0%, #b05cff 60%, #ff8fb5 100%); color: #fff; padding: 28px 20px 84px; position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -70px; height: 130px; background: var(--bg); border-radius: 50% 50% 0 0; }
+  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .04em; font-size: 20px; }
+  .brand svg { width: 44px; height: 44px; }
+  .brand b { color: var(--yellow); }
+  .langs { display: flex; background: #ffffff2b; border-radius: 999px; padding: 4px; }
+  .langs button { border: 0; background: none; color: #fff; font: inherit; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: #fff; color: var(--purple); }
+  .hero h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.15; margin: 34px 0 10px; }
+  .hero p { margin: 0; font-size: 18px; opacity: .95; max-width: 560px; }
+  .updated { display: inline-block; margin-top: 18px; background: #ffffff2b; padding: 4px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600; }
+  main { padding: 0 20px 64px; margin-top: -40px; }
+  .glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .tile { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; gap: 12px; align-items: flex-start; box-shadow: 0 6px 20px #7b4dff12; }
+  .tile .i { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 21px; }
+  .tile strong { display: block; font-size: 15.5px; }
+  .tile span { color: var(--muted); font-size: 14px; line-height: 1.45; display: block; }
+  nav.toc { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin-bottom: 28px; }
+  nav.toc strong { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  nav.toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 15px; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 6px 24px 18px; margin-bottom: 16px; }
+  section h2 { font-size: 21px; margin: 18px 0 6px; display: flex; align-items: center; gap: 10px; }
+  section h2 .n { flex: none; width: 30px; height: 30px; border-radius: 9px; background: #f1e9ff; color: var(--purple); display: grid; place-items: center; font-size: 15px; }
+  ul.check { list-style: none; padding: 0; margin: 10px 0; }
+  ul.check li { padding-left: 30px; position: relative; margin: 6px 0; }
+  ul.check li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: #e6fcf5; color: #0ca678; font-weight: 800; font-size: 13px; display: grid; place-items: center; }
+  ul.no li::before { content: "✕"; background: #fff0f3; color: #e8364f; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 10px 0; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  td code { background: #f6f1fc; padding: 2px 6px; border-radius: 6px; font-size: 13px; word-break: break-all; }
+  .note { background: #fff8db; border-left: 4px solid var(--yellow); border-radius: 10px; padding: 12px 16px; margin: 12px 0; font-size: 15.5px; }
+  .contact { background: linear-gradient(135deg, #f1e9ff, #ffe8f1); border: 0; text-align: center; padding: 22px 24px 26px; }
+  .contact a.mail { display: inline-block; margin-top: 8px; background: var(--purple); color: #fff; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 12px; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 8px 20px 40px; }
+  html[lang="en"] [data-lang="tr"], html[lang="tr"] [data-lang="en"] { display: none !important; }
+  @media (max-width: 560px) { nav.toc ol { columns: 1; } section { padding: 4px 18px 14px; } th:nth-child(3), td:nth-child(3) { display: none; } }
+  @media print { .hero { background: none; color: var(--ink); } .langs { display: none; } section, .tile { box-shadow: none; } }
 </style>
 </head>
 <body>
-<h1>Purrville – Privacy Policy</h1>
-<p class="muted">Last updated: 10 December 2026</p>
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6l9 9q7-2 14 0l9-9v18q0 18-16 19Q8 42 8 24z" fill="#ffb366" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="18" cy="25" r="3" fill="#3b1f5c"/><circle cx="30" cy="25" r="3" fill="#3b1f5c"/><path d="M21 32q3 3 6 0" stroke="#3b1f5c" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="24" cy="29.5" r="1.6" fill="#ff6b9d"/></svg>
+        <span>PURR<b>VILLE</b></span>
+      </div>
+      <div class="langs" role="group" aria-label="Language / Dil">
+        <button type="button" data-set="en" aria-pressed="true">English</button>
+        <button type="button" data-set="tr" aria-pressed="false">Türkçe</button>
+      </div>
+    </div>
+    <h1><span data-lang="en">Privacy Policy</span><span data-lang="tr">Gizlilik Politikası</span></h1>
+    <p data-lang="en">Purrville is a learning game for children aged 5 to 7. We built it so that it collects nothing about your child or your family. Here is exactly what that means.</p>
+    <p data-lang="tr">Purrville, 5–7 yaş arası çocuklar için eğitici bir oyundur. Oyunu, çocuğunuz ya da aileniz hakkında hiçbir bilgi toplamayacak şekilde tasarladık. Bunun tam olarak ne anlama geldiğini aşağıda bulabilirsiniz.</p>
+    <span class="updated"><span data-lang="en">Effective date: 11 December 2026</span><span data-lang="tr">Yürürlük tarihi: 11 Aralık 2026</span></span>
+  </div>
+</header>
 
-<p>Purrville is a game for children aged 5–7. We built it so that it collects nothing about the child or the family.</p>
+<main class="wrap">
+  <div class="glance">
+    <div class="tile"><div class="i" style="background:#e6fcf5">🔒</div><div><strong data-lang="en">No personal data</strong><strong data-lang="tr">Kişisel veri yok</strong><span data-lang="en">No names, emails, photos or location. No accounts.</span><span data-lang="tr">İsim, e-posta, fotoğraf ya da konum yok. Hesap yok.</span></div></div>
+    <div class="tile"><div class="i" style="background:#fff0f3">🚫</div><div><strong data-lang="en">No ads</strong><strong data-lang="tr">Reklam yok</strong><span data-lang="en">Not a single ad, ever. No ad networks inside.</span><span data-lang="tr">Hiçbir zaman reklam yok. İçinde reklam ağı yok.</span></div></div>
+    <div class="tile"><div class="i" style="background:#fff8db">🎁</div><div><strong data-lang="en">Completely free</strong><strong data-lang="tr">Tamamen ücretsiz</strong><span data-lang="en">No in-app purchases and no subscriptions.</span><span data-lang="tr">Uygulama içi satın alma ve abonelik yok.</span></div></div>
+    <div class="tile"><div class="i" style="background:#f1e9ff">👀</div><div><strong data-lang="en">No tracking</strong><strong data-lang="tr">Takip yok</strong><span data-lang="en">No analytics, no crash reporters, no trackers.</span><span data-lang="tr">Analiz, hata raporlama ya da takip aracı yok.</span></div></div>
+    <div class="tile"><div class="i" style="background:#e3fafc">✈️</div><div><strong data-lang="en">Works offline</strong><strong data-lang="tr">İnternetsiz çalışır</strong><span data-lang="en">Everything the game needs is inside the app.</span><span data-lang="tr">Oyunun ihtiyaç duyduğu her şey uygulamanın içinde.</span></div></div>
+    <div class="tile"><div class="i" style="background:#ffe8cc">👨‍👩‍👧</div><div><strong data-lang="en">Grown-ups only gate</strong><strong data-lang="tr">Ebeveyn onayı</strong><span data-lang="en">Reminders and resetting progress need a parent.</span><span data-lang="tr">Hatırlatıcılar ve sıfırlama için ebeveyn gerekir.</span></div></div>
+  </div>
 
-<h2>What we collect</h2>
-<p><strong>Nothing.</strong> The game does not ask for a name, email, photo, location or any other personal information. It has no accounts, no sign-in, no chat and no way to talk to other players.</p>
+  <nav class="toc" aria-label="Contents">
+    <strong data-lang="en">Contents</strong><strong data-lang="tr">İçindekiler</strong>
+    <ol data-lang="en">
+      <li><a href="#s1">Who we are</a></li><li><a href="#s2">Information we collect</a></li><li><a href="#s3">What is saved on the device</a></li>
+      <li><a href="#s4">Voice and narration</a></li><li><a href="#s5">Reminders (notifications)</a></li><li><a href="#s6">App permissions</a></li>
+      <li><a href="#s7">Third parties</a></li><li><a href="#s8">Children's privacy</a></li><li><a href="#s9">Your choices and deleting data</a></li>
+      <li><a href="#s10">Security</a></li><li><a href="#s11">Changes to this policy</a></li><li><a href="#s12">Contact us</a></li>
+    </ol>
+    <ol data-lang="tr">
+      <li><a href="#s1">Biz kimiz</a></li><li><a href="#s2">Topladığımız bilgiler</a></li><li><a href="#s3">Cihazda saklananlar</a></li>
+      <li><a href="#s4">Sesli anlatım</a></li><li><a href="#s5">Hatırlatıcılar (bildirimler)</a></li><li><a href="#s6">Uygulama izinleri</a></li>
+      <li><a href="#s7">Üçüncü taraflar</a></li><li><a href="#s8">Çocukların gizliliği</a></li><li><a href="#s9">Seçenekleriniz ve verilerin silinmesi</a></li>
+      <li><a href="#s10">Güvenlik</a></li><li><a href="#s11">Politikadaki değişiklikler</a></li><li><a href="#s12">Bize ulaşın</a></li>
+    </ol>
+  </nav>
 
-<h2>What stays on the device</h2>
-<p>Stars, unlocked items, daily missions and settings (sound, voice, language, reminders) are saved only on the device. They are never sent to us or to anyone else. Uninstalling the game deletes them.</p>
+  <section id="s1">
+    <h2><span class="n">1</span><span data-lang="en">Who we are</span><span data-lang="tr">Biz kimiz</span></h2>
+    <p data-lang="en">Purrville (Android package <code>com.purrville.kids</code>) is made by an independent developer in Türkiye. This policy explains how the app handles information. It applies to the Purrville app only.</p>
+    <p data-lang="tr">Purrville (Android paket adı <code>com.purrville.kids</code>), Türkiye'de bağımsız bir geliştirici tarafından yapılmıştır. Bu politika, uygulamanın bilgileri nasıl ele aldığını açıklar ve yalnızca Purrville uygulaması için geçerlidir.</p>
+  </section>
 
-<h2>Advertising, analytics and third parties</h2>
-<p>The game shows no ads, contains no in-app purchases, and uses no analytics, tracking or advertising SDKs. No data is shared with or sold to third parties.</p>
+  <section id="s2">
+    <h2><span class="n">2</span><span data-lang="en">Information we collect</span><span data-lang="tr">Topladığımız bilgiler</span></h2>
+    <p data-lang="en"><strong>None.</strong> We do not collect, receive, store or share any personal information, from children or adults. In particular, the app does not:</p>
+    <p data-lang="tr"><strong>Hiçbiri.</strong> Çocuklardan ya da yetişkinlerden hiçbir kişisel bilgi toplamayız, almayız, saklamayız ve paylaşmayız. Uygulama özellikle şunları yapmaz:</p>
+    <ul class="check no" data-lang="en">
+      <li>ask for a name, age, email address, phone number or photo;</li>
+      <li>use the camera, microphone, contacts or location;</li>
+      <li>create accounts, offer sign-in, chat or any way to contact other people;</li>
+      <li>use advertising IDs or device identifiers;</li>
+      <li>send usage statistics, crash reports or any other data to us or to anyone else.</li>
+    </ul>
+    <ul class="check no" data-lang="tr">
+      <li>isim, yaş, e-posta adresi, telefon numarası ya da fotoğraf istemez;</li>
+      <li>kamera, mikrofon, rehber ya da konum kullanmaz;</li>
+      <li>hesap oluşturmaz, giriş, sohbet ya da başkalarıyla iletişim imkânı sunmaz;</li>
+      <li>reklam kimliği ya da cihaz kimliği kullanmaz;</li>
+      <li>kullanım istatistiği, hata raporu ya da başka herhangi bir veriyi bize veya başkasına göndermez.</li>
+    </ul>
+  </section>
 
-<h2>Internet</h2>
-<p>The game works offline. All voice recordings are included inside the app.</p>
+  <section id="s3">
+    <h2><span class="n">3</span><span data-lang="en">What is saved on the device</span><span data-lang="tr">Cihazda saklananlar</span></h2>
+    <p data-lang="en">So that your child can continue where they left off, the game saves a little game progress <strong>only in the app's own storage on the device</strong>:</p>
+    <p data-lang="tr">Çocuğunuzun kaldığı yerden devam edebilmesi için oyun, küçük bir ilerleme kaydını <strong>yalnızca cihazdaki kendi depolama alanında</strong> tutar:</p>
+    <ul class="check" data-lang="en">
+      <li>stars earned in each level and best scores;</li>
+      <li>daily mission progress and claimed rewards;</li>
+      <li>chosen kitty outfit, card back and pizza board;</li>
+      <li>settings: sound effects, voice, reminders and language.</li>
+    </ul>
+    <ul class="check" data-lang="tr">
+      <li>bölümlerde kazanılan yıldızlar ve en iyi skorlar;</li>
+      <li>günlük görev ilerlemesi ve alınan ödüller;</li>
+      <li>seçilen kedi kıyafeti, kart arkası ve pizza tahtası;</li>
+      <li>ayarlar: ses efektleri, sesli anlatım, hatırlatıcılar ve dil.</li>
+    </ul>
+    <p data-lang="en">This information never leaves the device and we cannot see it. It contains nothing that identifies your child.</p>
+    <p data-lang="tr">Bu bilgiler cihazdan hiç çıkmaz ve biz göremeyiz. İçinde çocuğunuzu tanımlayan hiçbir şey yoktur.</p>
+  </section>
 
-<h2>Reminders</h2>
-<p>Reminders are off by default. A parent can turn them on in Settings behind a parent check. They are scheduled on the device itself; no server is involved.</p>
+  <section id="s4">
+    <h2><span class="n">4</span><span data-lang="en">Voice and narration</span><span data-lang="tr">Sesli anlatım</span></h2>
+    <p data-lang="en">Because many 5-year-olds cannot read yet, the game reads instructions aloud. These voice recordings are <strong>built into the app</strong>; nothing is downloaded or uploaded while playing. The game never listens: it does not use the microphone.</p>
+    <p data-lang="tr">5 yaşındaki çocukların çoğu henüz okuyamadığı için oyun, talimatları sesli okur. Bu ses kayıtları <strong>uygulamanın içinde hazır gelir</strong>; oynarken hiçbir şey indirilmez ya da yüklenmez. Oyun asla dinlemez, mikrofonu kullanmaz.</p>
+    <p data-lang="en">If a sentence has no recording, the game may ask the phone's own built-in text-to-speech engine to read it. That engine is part of the phone, not of Purrville. Voice can be turned off at any time in Settings.</p>
+    <p data-lang="tr">Kaydı olmayan bir cümle olursa oyun, telefonun kendi metin okuma motorundan bu cümleyi okumasını isteyebilir. Bu motor Purrville'in değil, telefonun bir parçasıdır. Sesli anlatım Ayarlar'dan istediğiniz zaman kapatılabilir.</p>
+  </section>
 
-<h2>Children</h2>
-<p>Because the game collects no personal information, it is designed to meet the requirements of COPPA, GDPR-K and Google Play's Families Policy.</p>
+  <section id="s5">
+    <h2><span class="n">5</span><span data-lang="en">Reminders (notifications)</span><span data-lang="tr">Hatırlatıcılar (bildirimler)</span></h2>
+    <p data-lang="en">Reminders are <strong>off by default</strong>. Only a grown-up can turn them on, after solving a small sum in Settings. When on, the phone shows a gentle evening reminder about daily missions. Reminders are scheduled <strong>locally on the device</strong>: there is no notification server and no data is sent anywhere. You can turn them off in the game's Settings or in the phone's settings.</p>
+    <p data-lang="tr">Hatırlatıcılar <strong>varsayılan olarak kapalıdır</strong>. Yalnızca bir yetişkin, Ayarlar'da küçük bir toplama işlemini çözdükten sonra açabilir. Açıkken telefon, akşamları günlük görevleri hatırlatan nazik bir bildirim gösterir. Bildirimler <strong>cihazda yerel olarak</strong> planlanır: bildirim sunucusu yoktur ve hiçbir yere veri gönderilmez. Oyunun Ayarlar bölümünden ya da telefonun ayarlarından kapatabilirsiniz.</p>
+  </section>
 
-<h2>Contact</h2>
-<p>Questions about this policy: <a href="mailto:burakgms023@gmail.com">burakgms023@gmail.com</a></p>
+  <section id="s6">
+    <h2><span class="n">6</span><span data-lang="en">App permissions</span><span data-lang="tr">Uygulama izinleri</span></h2>
+    <table data-lang="en">
+      <tr><th>Permission</th><th>Why</th><th>Technical name</th></tr>
+      <tr><td>Notifications</td><td>Show the evening reminder, only if a parent turned it on.</td><td><code>POST_NOTIFICATIONS</code></td></tr>
+      <tr><td>Alarms &amp; reminders</td><td>Deliver the reminder at the chosen time.</td><td><code>SCHEDULE_EXACT_ALARM</code>, <code>WAKE_LOCK</code></td></tr>
+      <tr><td>Run at startup</td><td>Keep scheduled reminders after the phone restarts.</td><td><code>RECEIVE_BOOT_COMPLETED</code></td></tr>
+      <tr><td>Internet</td><td>Included by the app framework that displays the game. Purrville does not send or receive personal data over the internet.</td><td><code>INTERNET</code></td></tr>
+    </table>
+    <table data-lang="tr">
+      <tr><th>İzin</th><th>Neden</th><th>Teknik adı</th></tr>
+      <tr><td>Bildirimler</td><td>Akşam hatırlatıcısını göstermek için; yalnızca ebeveyn açtıysa.</td><td><code>POST_NOTIFICATIONS</code></td></tr>
+      <tr><td>Alarmlar ve hatırlatıcılar</td><td>Hatırlatıcıyı doğru saatte iletmek için.</td><td><code>SCHEDULE_EXACT_ALARM</code>, <code>WAKE_LOCK</code></td></tr>
+      <tr><td>Açılışta çalışma</td><td>Telefon yeniden başladıktan sonra planlanmış hatırlatıcıları korumak için.</td><td><code>RECEIVE_BOOT_COMPLETED</code></td></tr>
+      <tr><td>İnternet</td><td>Oyunu gösteren uygulama altyapısıyla birlikte gelir. Purrville internet üzerinden kişisel veri göndermez ya da almaz.</td><td><code>INTERNET</code></td></tr>
+    </table>
+  </section>
 
-<hr>
+  <section id="s7">
+    <h2><span class="n">7</span><span data-lang="en">Third parties</span><span data-lang="tr">Üçüncü taraflar</span></h2>
+    <p data-lang="en">Purrville contains <strong>no third-party advertising, analytics, social media or tracking software</strong>, and we do not share or sell any data, because we have none. The app is distributed through Google Play; downloads and updates are handled by Google under <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.</p>
+    <p data-lang="tr">Purrville'de <strong>üçüncü taraf reklam, analiz, sosyal medya ya da takip yazılımı yoktur</strong>. Elimizde hiçbir veri olmadığı için hiçbir veriyi paylaşmaz ya da satmayız. Uygulama Google Play üzerinden dağıtılır; indirme ve güncellemeleri Google, <a href="https://policies.google.com/privacy?hl=tr" rel="noopener">Google Gizlilik Politikası</a> kapsamında yönetir.</p>
+  </section>
 
-<h1 lang="tr">Purrville – Gizlilik Politikası</h1>
-<div lang="tr">
-<p class="muted">Son güncelleme: 10 Aralık 2026</p>
+  <section id="s8">
+    <h2><span class="n">8</span><span data-lang="en">Children's privacy</span><span data-lang="tr">Çocukların gizliliği</span></h2>
+    <p data-lang="en">Purrville is designed for children and follows Google Play's Families Policy. Because we collect no personal information, the app is built to meet the requirements of the U.S. Children's Online Privacy Protection Act (COPPA), the EU General Data Protection Regulation (GDPR) for children and Türkiye's Personal Data Protection Law No. 6698 (KVKK).</p>
+    <p data-lang="tr">Purrville çocuklar için tasarlanmıştır ve Google Play Aile Politikası'na uygundur. Hiçbir kişisel bilgi toplamadığımız için uygulama; 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK), AB Genel Veri Koruma Tüzüğü'nün (GDPR) çocuklara yönelik hükümleri ve ABD Çocukların Çevrimiçi Gizliliğini Koruma Yasası (COPPA) gerekliliklerini karşılayacak şekilde yapılmıştır.</p>
+    <div class="note" data-lang="en">We never knowingly collect information from a child. If you believe information about your child has reached us in any way, write to us and we will delete it.</div>
+    <div class="note" data-lang="tr">Bir çocuktan bilerek hiçbir bilgi toplamayız. Çocuğunuza ait bir bilginin herhangi bir şekilde bize ulaştığını düşünüyorsanız bize yazın, bilgiyi sileriz.</div>
+  </section>
 
-<p>Purrville 5–7 yaş çocuklar için bir oyundur. Çocuk ya da aile hakkında hiçbir bilgi toplamayacak şekilde yapıldı.</p>
+  <section id="s9">
+    <h2><span class="n">9</span><span data-lang="en">Your choices and deleting data</span><span data-lang="tr">Seçenekleriniz ve verilerin silinmesi</span></h2>
+    <ul class="check" data-lang="en">
+      <li><strong>Reset progress:</strong> Settings → Reset progress (needs a grown-up) erases all saved stars, records and choices.</li>
+      <li><strong>Uninstall:</strong> removing the app deletes everything it saved on the device.</li>
+      <li><strong>Voice, sounds and reminders</strong> can each be turned on or off in Settings.</li>
+    </ul>
+    <ul class="check" data-lang="tr">
+      <li><strong>İlerlemeyi sıfırla:</strong> Ayarlar → İlerlemeyi sıfırla (yetişkin onayı gerekir) kayıtlı tüm yıldızları, rekorları ve seçimleri siler.</li>
+      <li><strong>Kaldırma:</strong> Uygulamayı kaldırmak, cihaza kaydettiği her şeyi siler.</li>
+      <li><strong>Sesli anlatım, ses efektleri ve hatırlatıcılar</strong> Ayarlar'dan ayrı ayrı açılıp kapatılabilir.</li>
+    </ul>
+    <p data-lang="en">Since we hold no data about you or your child, there is nothing for us to access, correct or delete on our side. You are still welcome to contact us with any question.</p>
+    <p data-lang="tr">Sizin ya da çocuğunuz hakkında hiçbir veri tutmadığımız için bizim tarafımızda erişilecek, düzeltilecek ya da silinecek bir şey yoktur. Yine de her türlü soru için bize ulaşabilirsiniz.</p>
+  </section>
 
-<h2>Topladığımız bilgiler</h2>
-<p><strong>Hiçbiri.</strong> Oyun isim, e-posta, fotoğraf, konum ya da başka bir kişisel bilgi istemez. Hesap, giriş, sohbet ya da başka oyuncularla konuşma özelliği yoktur.</p>
+  <section id="s10">
+    <h2><span class="n">10</span><span data-lang="en">Security</span><span data-lang="tr">Güvenlik</span></h2>
+    <p data-lang="en">The safest data is data that is never collected. Game progress stays inside the app's private storage, which other apps cannot read, and nothing is transmitted.</p>
+    <p data-lang="tr">En güvenli veri, hiç toplanmayan veridir. Oyun ilerlemesi, diğer uygulamaların okuyamadığı uygulamaya özel depolama alanında kalır ve hiçbir şey aktarılmaz.</p>
+  </section>
 
-<h2>Cihazda kalanlar</h2>
-<p>Yıldızlar, açılan eşyalar, günlük görevler ve ayarlar (ses, sesli anlatım, dil, hatırlatıcılar) yalnızca cihazda saklanır. Bize ya da başka birine gönderilmez. Oyun silindiğinde bunlar da silinir.</p>
+  <section id="s11">
+    <h2><span class="n">11</span><span data-lang="en">Changes to this policy</span><span data-lang="tr">Politikadaki değişiklikler</span></h2>
+    <p data-lang="en">If the way the app handles information ever changes, we will update this page and its effective date before the change reaches the app. We will never start collecting children's personal information without verifiable parental consent.</p>
+    <p data-lang="tr">Uygulamanın bilgileri ele alış biçimi değişirse, değişiklik uygulamaya gelmeden önce bu sayfayı ve yürürlük tarihini güncelleriz. Doğrulanabilir ebeveyn onayı olmadan çocukların kişisel bilgilerini toplamaya asla başlamayız.</p>
+  </section>
 
-<h2>Reklam, analiz ve üçüncü taraflar</h2>
-<p>Oyunda reklam ve uygulama içi satın alma yoktur. Analiz, takip ya da reklam yazılımı kullanılmaz. Hiçbir veri üçüncü taraflarla paylaşılmaz ya da satılmaz.</p>
+  <section id="s12" class="contact">
+    <h2 style="justify-content:center"><span data-lang="en">Questions? We're happy to help.</span><span data-lang="tr">Sorunuz mu var? Yardımcı olmaktan memnuniyet duyarız.</span></h2>
+    <p data-lang="en">Parents and guardians can reach us any time:</p>
+    <p data-lang="tr">Ebeveynler ve veliler bize her zaman ulaşabilir:</p>
+    <a class="mail" href="mailto:burakgms023@gmail.com?subject=Purrville">burakgms023@gmail.com</a>
+  </section>
+</main>
 
-<h2>İnternet</h2>
-<p>Oyun internetsiz çalışır. Bütün ses kayıtları uygulamanın içindedir.</p>
+<footer>© 2026 Purrville · <span data-lang="en">Made with care for little learners</span><span data-lang="tr">Küçük öğrenciler için özenle yapıldı</span></footer>
 
-<h2>Hatırlatıcılar</h2>
-<p>Hatırlatıcılar başta kapalıdır. Ebeveyn, Ayarlar'da ebeveyn kontrolünü geçerek açabilir. Bildirimler cihazın kendisinde planlanır, sunucu kullanılmaz.</p>
-
-<h2>Çocuklar</h2>
-<p>Oyun hiçbir kişisel bilgi toplamadığı için COPPA, GDPR-K ve Google Play Aileler Politikası şartlarına uygun olacak şekilde tasarlanmıştır.</p>
-
-<h2>İletişim</h2>
-<p>Bu politika hakkında sorular: <a href="mailto:burakgms023@gmail.com">burakgms023@gmail.com</a></p>
-</div>
+<script>
+  // language: ?lang=tr / #tr in the link, else the browser's language
+  const pick = l => {
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === l)));
+  };
+  const q = new URLSearchParams(location.search).get('lang') || (location.hash === '#tr' ? 'tr' : location.hash === '#en' ? 'en' : null);
+  pick(q === 'tr' || q === 'en' ? q : (navigator.language || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en');
+  document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => pick(b.dataset.set));
+</script>
 </body>
 </html>

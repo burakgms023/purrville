@@ -642,8 +642,8 @@ function pizza({ level, special }) {
       ok ? sfx.match() : sfx.wrong(); speak(ok ? t('Harika!') : t('Olmadı, fişe tekrar bak'));
       $('.table').insertAdjacentHTML('beforeend', `<div class="verdict h ${ok ? 'ok' : 'bad'}">${ok ? t('Harika!') : t('Olmadı')}</div>
         <div class="steam"><i></i><i></i><i></i></div>`);
-    }, 760);
-    setTimeout(() => { if (dead) return; $('.verdict')?.remove(); $('.steam')?.remove(); next(); }, 1750);
+    }, 1200);
+    setTimeout(() => { if (dead) return; $('.verdict')?.remove(); $('.steam')?.remove(); next(); }, 2600);
   };
 
   $('.tray').onclick = e => {
@@ -715,26 +715,25 @@ function simon({ level, special }) {
       if (++idx < seq.length) return;
       lock = true; track('rounds');
       if (seq.length >= cfg.length) {
-        say('Harika!', 'go');
-        return later(() => levelResult('simon', level, simonStars(mistakes), [[t('Hata'), mistakes], [t('Sıra uzunluğu'), seq.length]], t('Süper hafıza!')), 600);
+        later(() => say('Harika!', 'go'), 500);
+        return later(() => levelResult('simon', level, simonStars(mistakes), [[t('Hata'), mistakes], [t('Sıra uzunluğu'), seq.length]], t('Süper hafıza!')), 1300);
       }
-      say('Harika!', 'go');
-      return later(nextRound, 750);
+      later(() => say('Harika!', 'go'), 500);
+      return later(nextRound, 1500);
     }
     lock = true; mistakes++;
-    sfx.wrong();
-    b.classList.add('shake'); later(() => b.classList.remove('shake'), 450);
-    hud();
+    later(() => { sfx.wrong(); b.classList.add('shake'); hud(); }, 350);
+    later(() => b.classList.remove('shake'), 800);
     if (special) {
-      say('Olmadı!', 'bad');
-      return later(() => recordResult('simon', seq.length - 1, [[t('Ulaşılan adım'), seq.length - 1]], t('Sıra bitti!')), 900);
+      later(() => say('Olmadı!', 'bad'), 350);
+      return later(() => recordResult('simon', seq.length - 1, [[t('Ulaşılan adım'), seq.length - 1]], t('Sıra bitti!')), 1500);
     }
     if (mistakes >= 3 && level > GENTLE) {
-      say('Olmadı!', 'bad');
-      return later(() => levelResult('simon', level, 0, [[t('Hata'), mistakes]], ''), 900);
+      later(() => say('Olmadı!', 'bad'), 350);
+      return later(() => levelResult('simon', level, 0, [[t('Hata'), mistakes]], ''), 1500);
     }
-    say('Tekrar izle', 'bad');
-    later(playSeq, 1000);
+    later(() => say('Tekrar izle', 'bad'), 350);
+    later(playSeq, 1700);
   };
 
   nextRound();
@@ -808,7 +807,7 @@ function paint({ level, special }) {
   };
   const verdict = (ok, text) => {
     $('.bowl-area').insertAdjacentHTML('beforeend', `<div class="verdict h ${ok ? 'ok' : 'bad'}">${text}</div>`);
-    later(() => $('.bowl-area .verdict')?.remove(), 900);
+    later(() => $('.bowl-area .verdict')?.remove(), 1100);
   };
   const finish = () => {
     clearInterval(timer);
@@ -834,17 +833,21 @@ function paint({ level, special }) {
   $('#check').onclick = () => {
     if (busy || !total()) return;
     busy = true;
-    if (sameRecipe(target, counts)) {
-      done++; speak(t('Harika!')); track('colors'); if (target.w) track('pastel'); sfx.match(); verdict(true, t('Harika!')); hud();
-      if (!special && done >= cfg.targets) return later(finish, 900);
-      return later(newTarget, 950);
-    }
-    sfx.wrong(); verdict(false, t('Biraz farklı!')); speak(t('Biraz farklı, tekrar dene'));
-    if (!special) {
-      mistakes++; hud();
-      if (mistakes >= 3 && level > GENTLE) return later(finish, 900);
-    }
-    later(() => { busy = false; }, 900); // keep the mix so the child can fix it with Geri al
+    const bw = $('.bowl'); bw.classList.remove('splash'); void bw.offsetWidth; bw.classList.add('splash');
+    // a short pause before the verdict, so the child sees the mix first
+    later(() => {
+      if (sameRecipe(target, counts)) {
+        done++; speak(t('Harika!')); track('colors'); if (target.w) track('pastel'); sfx.match(); verdict(true, t('Harika!')); hud();
+        if (!special && done >= cfg.targets) return later(finish, 1100);
+        return later(newTarget, 1150);
+      }
+      sfx.wrong(); verdict(false, t('Biraz farklı!')); speak(t('Biraz farklı, tekrar dene'));
+      if (!special) {
+        mistakes++; hud();
+        if (mistakes >= 3 && level > GENTLE) return later(finish, 1100);
+      }
+      later(() => { busy = false; }, 1100); // keep the mix so the child can fix it with Geri al
+    }, 700);
   };
 
   if (special) timer = setInterval(() => { left--; hud(); if (left <= 5 && left > 0) sfx.tick(); if (left <= 0) { busy = true; finish(); } }, 1000);

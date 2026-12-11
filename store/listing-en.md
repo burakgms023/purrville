@@ -39,3 +39,6 @@ A fun, safe and educational game for preschool and early school kids!
 - Category: Education (or Games > Educational)
 - Target age groups (Families form): 5 & under + 6-8
 - Content rating: Everyone / PEGI 3
+
+## Privacy policy
+https://burakgms023.github.io/purrville-privacy/

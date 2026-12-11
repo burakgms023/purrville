@@ -43,4 +43,4 @@ Okul öncesi ve ilkokul çağındaki çocuklar için eğlenceli, güvenli ve eğ
 ## Notlar
 - Uygulama adı Türkçe sayfada farklı olabilir. Bu normaldir, Play her dil için ayrı başlığa izin verir.
 - Açıklamaya anahtar kelime listesi eklemeyin (Google spam sayar). Kelimeler cümle içinde geçiyor: eğitici, hafıza oyunu, pizza, renk, okul öncesi, çocuk oyunları.
-- Gizlilik politikası: privacy/index.html (yayınlanmış adresi Play Console'a girin).
+- Gizlilik politikası: https://burakgms023.github.io/purrville-privacy/

@@ -16,7 +16,6 @@ import { simonLevel, SIMON_ENDLESS, extendSeq, simonStars, dailyMissions, trackM
 import { GENTLE, gentleStars, COSTUME_COST } from './logic.js';
 import { LEVELS, BACKS, memoryLevel, rushBoard, makeDeck, memoryStars, pizzaLevel, endlessOrder, SAUCES, TOPPINGS, makeOrder, samePizza, pizzaStars, unlocked } from './logic.js';
 import { sfx, sound } from './audio.js';
-import { isFull, paidLevel, syncPurchase, buyFull, restore, price } from './store.js';
 
 const app = document.getElementById('app');
 const SAUCE_TR = { tomato: t('Domates sos'), cream: t('Krema sos'), pesto: t('Pesto sos') };
@@ -211,9 +210,6 @@ function settings() {
         <div class="grow"><div class="mt">${t('Dil')}</div></div>
         <div class="lang-seg">${[['tr', 'Türkçe'], ['en', 'English']].map(([k, n]) => `<button class="seg-btn${lang() === k ? ' on' : ''}" data-lang="${k}">${n}</button>`).join('')}</div></div>
       <div class="set-row">
-        <div class="grow"><div class="mt">${t('Tüm bölümler')}</div><div class="d">${isFull() ? t('Açık, teşekkürler!') : t('Daha önce satın aldıysanız geri yükleyin')}</div></div>
-        ${isFull() ? '' : `<button class="btn" id="restore">${t('Geri yükle')}</button>`}</div>
-      <div class="set-row">
         <div class="grow"><div class="mt">${t('İlerlemeyi sıfırla')}</div><div class="d">${t('Yıldızlar, rekorlar, görevler ve seçimler silinir')}</div></div>
         <button class="btn danger" id="reset">${t('Sıfırla')}</button></div>
     </div>
@@ -223,11 +219,9 @@ function settings() {
   app.querySelector('#sw-voice').onclick = () => { localStorage.setItem('voice', String(!voiceOn())); sfx.tap(); speak(t('Sesli anlatım açık')); go(settings, true); };
   app.querySelector('#sw-notif').onclick = () => parentGate(() => { localStorage.setItem('notif', String(!notifOn())); scheduleReminders(!!dailyState().chest, true); go(settings, true); });
   app.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { localStorage.setItem('lang', b.dataset.lang); location.reload(); });
-  const rs = app.querySelector('#restore');
-  if (rs) rs.onclick = async () => { rs.disabled = true; rs.textContent = '…'; const ok = await restore(); ok ? go(settings, true) : (rs.textContent = t('Bulunamadı')); };
   const reset = app.querySelector('#reset');
   reset.onclick = () => parentGate(() => {
-    const keep = { sound: localStorage.getItem('sound'), notif: localStorage.getItem('notif'), voice: localStorage.getItem('voice'), full: localStorage.getItem('full'), lang: localStorage.getItem('lang') };
+    const keep = { sound: localStorage.getItem('sound'), notif: localStorage.getItem('notif'), voice: localStorage.getItem('voice') };
     localStorage.clear();
     Object.entries(keep).forEach(([k, v]) => v !== null && localStorage.setItem(k, v));
     applyBack(); sfx.wrong();
@@ -283,30 +277,6 @@ function parentGate(onOk) {
     const q = o.querySelector('.q'); q.classList.remove('shake'); void q.offsetWidth; q.classList.add('shake');
     setTimeout(() => { if (!typed) o.querySelector('#ans').textContent = '?'; }, 500);
   };
-}
-
-// one-time unlock of every level; the purchase itself sits behind the parent gate
-function paywall(onDone) {
-  const o = document.createElement('div');
-  o.className = 'overlay';
-  o.innerHTML = `<div class="result panel paywall">
-      <div class="pw-ico">${ICON.chest}</div>
-      <h2 class="h">${t('Tüm bölümleri aç')}</h2>
-      <p class="d">${t('Her oyunda 50 yeni bölüm, toplam 200 bölüm. Tek seferlik ödeme: reklam yok, abonelik yok.')}</p>
-      <p class="d err" hidden></p>
-      <div class="actions"><button class="btn" id="cancel">${t('Vazgeç')}</button><button class="btn primary" id="buy">${t('Tümünü Aç')} <span class="num" id="price"></span></button></div>
-    </div>`;
-  document.body.append(o);
-  price().then(p => { const e = o.querySelector('#price'); if (e) e.textContent = p; });
-  tap(o.querySelector('#cancel'), () => o.remove());
-  tap(o.querySelector('#buy'), () => parentGate(async () => {
-    const err = o.querySelector('.err');
-    try {
-      if (await buyFull()) { o.remove(); sfx.win(); onDone(); return; }
-      err.textContent = t('Ödeme bekleniyor. Onaylanınca bölümler açılır.');
-    } catch { err.textContent = t('Satın alma tamamlanamadı.'); }
-    err.hidden = false;
-  }));
 }
 
 // ---------------- daily missions screen ----------------
@@ -388,13 +358,12 @@ function levelMap(game) {
     <div class="top">${backBtn()}<div class="pill num">${ICON.star}${starSum(game)} / ${LEVELS * 3}</div></div>
     <h2 class="screen-title h">${t('Macera')}</h2>
     <div class="map">${Array.from({ length: LEVELS }, (_, i) => {
-      const n = i + 1, open = unlocked(s, n), paid = paidLevel(n);
-      return `<button class="lvl${open && !paid ? '' : ' locked'}${paid ? ' paid' : ''}${n === nextN ? ' next' : ''}" data-n="${n}" ${open || paid ? '' : 'disabled'} aria-label="${t('Bölüm {n}', { n })}">
-        ${open && !paid ? `<b class="h num">${n}</b>${starRow(s[i] || 0)}` : ICON.lockBadge}</button>`;
+      const n = i + 1, open = unlocked(s, n);
+      return `<button class="lvl${open ? '' : ' locked'}${n === nextN ? ' next' : ''}" data-n="${n}" ${open ? '' : 'disabled'} aria-label="${t('Bölüm {n}', { n })}">
+        ${open ? `<b class="h num">${n}</b>${starRow(s[i] || 0)}` : ICON.lockBadge}</button>`;
     }).join('')}</div>`;
   wireBack();
   app.querySelectorAll('.lvl:not(.locked)').forEach(b => tap(b, () => go(() => play(game, { level: +b.dataset.n }))));
-  app.querySelectorAll('.lvl.paid').forEach(b => tap(b, () => paywall(() => go(() => levelMap(game), true))));
   app.querySelector('.lvl.next')?.scrollIntoView({ block: 'center' });
 }
 
@@ -466,7 +435,7 @@ function levelResult(game, n, st, rows, title) {
   result({ missions,
     title: st ? title : t('Tekrar dene!'), stars: st, rows: [[t('Bölüm'), n], ...rows],
     onAgain: () => go(() => play(game, { level: n }), true),
-    onNext: st && n < LEVELS ? () => { const nx = () => go(() => play(game, { level: n + 1 }), true); paidLevel(n + 1) ? paywall(nx) : nx(); } : null,
+    onNext: st && n < LEVELS ? () => go(() => play(game, { level: n + 1 }), true) : null,
   });
 }
 
@@ -886,7 +855,6 @@ document.documentElement.lang = lang();
 document.body.dataset.scene = 'town';
 applyBack();
 scheduleReminders(!!dailyState().chest);
-syncPurchase();
 history.replaceState({}, '');
 stack.push(home);
 home();

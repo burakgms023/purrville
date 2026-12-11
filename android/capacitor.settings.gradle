@@ -8,6 +8,3 @@ project(':capacitor-community-text-to-speech').projectDir = new File('../node_mo
 
 include ':capacitor-local-notifications'
 project(':capacitor-local-notifications').projectDir = new File('../node_modules/@capacitor/local-notifications/android')
-
-include ':capgo-native-purchases'
-project(':capgo-native-purchases').projectDir = new File('../node_modules/@capgo/native-purchases/android')

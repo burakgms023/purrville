@@ -4,7 +4,7 @@
 Purrville: Çocuk Oyunları
 
 ## Kısa açıklama (en fazla 80 karakter)
-Hafıza, pizza, renk ve sıra oyunları! 5-7 yaş için sesli, eğitici ve reklamsız.
+Hafıza, pizza, renk ve sıra oyunları! 5-7 yaş için ücretsiz, sesli ve reklamsız.
 
 ## Tam açıklama
 Purrville'e hoş geldin! Sevimli kedimizin kasabasında dört eğitici oyun seni bekliyor. 5, 6 ve 7 yaşındaki çocuklar için hazırlandı. Tüm talimatlar sesli anlatılır, bu yüzden henüz okuma bilmeyen çocuklar da kolayca oynayabilir.
@@ -22,16 +22,16 @@ Kırmızı, sarı, mavi ve beyaz boyaları karıştır, istenen rengi bul. Ana r
 Yanan resimleri izle, sonra aynı sırayla dokun. Kısa süreli hafıza ve odaklanma gelişir.
 
 ⭐ NEDEN AİLELER SEVİYOR?
-• Reklam yok, abonelik yok
+• Tamamen ücretsiz: reklam yok, satın alma yok
 • Tüm talimatlar sesli: okumayı bilmeyen çocuklar için uygun
 • İlk bölümlerde süre ve kaybetme yok, çocuk asla hayal kırıklığına uğramaz
 • Her gün yeni görevler ve günün sandığı
 • Yıldız topla, kediye kıyafet ve oyunlara yeni kart arkaları aç
-• Ayarlar ve satın alma ebeveyn onayının arkasında
+• Ayarlar ebeveyn onayının arkasında
 • İnternet gerekmez, hiçbir kişisel veri toplanmaz
 • Türkçe ve İngilizce
 
-Her oyunun ilk 10 bölümü, özel modlar ve günlük görevler ücretsizdir. Tek seferlik isteğe bağlı bir satın alma ile her oyunda 50 bölüm daha, toplam 200 bölüm açılır.
+Her oyunda 60 bölüm, toplam 240 bölüm ve dört özel mod. Hepsi ücretsiz.
 
 Okul öncesi ve ilkokul çağındaki çocuklar için eğlenceli, güvenli ve eğitici bir oyun!
 
@@ -43,5 +43,4 @@ Okul öncesi ve ilkokul çağındaki çocuklar için eğlenceli, güvenli ve eğ
 ## Notlar
 - Uygulama adı Türkçe sayfada farklı olabilir. Bu normaldir, Play her dil için ayrı başlığa izin verir.
 - Açıklamaya anahtar kelime listesi eklemeyin (Google spam sayar). Kelimeler cümle içinde geçiyor: eğitici, hafıza oyunu, pizza, renk, okul öncesi, çocuk oyunları.
-- Uygulama içi ürün: kimlik `purrville_full`, tür "tek seferlik ürün" (yönetilen ürün). Önerilen fiyat: 99,99 TL / 2,99 USD.
 - Gizlilik politikası: privacy/index.html (yayınlanmış adresi Play Console'a girin).

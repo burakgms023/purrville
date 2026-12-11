@@ -1,4 +1,4 @@
-package com.tombiktown.game;
+package com.purrville.kids;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

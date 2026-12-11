@@ -96,6 +96,13 @@ export const EN = {
   'Sırayla Hatırla’da {g} tur tamamla': 'Finish {g} rounds of Light Chase',
   'Renk Sihirbazı’nda {g} bölüm bitir': 'Finish {g} Color Wizard levels', 'Renk Sihirbazı’nda {g} renk tuttur': 'Match {g} colors in Color Wizard',
   'Beyaz boyayla {g} açık renk yap': 'Make {g} light colors with white paint', 'Renk Yarışı’nda {g} renk tuttur': 'Match {g} colors in Color Race',
+  // unlock everything
+  'Tüm bölümleri aç': 'Unlock all levels', 'Tümünü Aç': 'Unlock all',
+  'Her oyunda 50 yeni bölüm, toplam 200 bölüm. Tek seferlik ödeme: reklam yok, abonelik yok.': '50 new levels in every game, 200 in total. One-time payment: no ads, no subscription.',
+  'Ödeme bekleniyor. Onaylanınca bölümler açılır.': 'Payment pending. The levels open once it is approved.',
+  'Satın alma tamamlanamadı.': 'The purchase could not be completed.',
+  'Tüm bölümler': 'All levels', 'Açık, teşekkürler!': 'Unlocked, thank you!', 'Daha önce satın aldıysanız geri yükleyin': 'Bought it before? Restore it here',
+  'Geri yükle': 'Restore', 'Bulunamadı': 'Not found',
   // notifications
   'Bugünün görevleri hazır, sandığı açmayı unutma!': "Today's missions are ready. Don't forget the chest!",
   'Yeni görevler geldi. Bakmaya ne dersin?': 'New missions are here. Want to take a look?',

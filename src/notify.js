@@ -15,7 +15,6 @@ const MISSION_TEXTS = [
   t('Fırın sıcak, pizza siparişleri geldi!'),
 ];
 
-// shortcut: uses the app icon as the status-bar icon, add a white ic_stat drawable before store screenshots
 export async function scheduleReminders(doneToday = false, ask = false) {
   if (!native) return;
   await LocalNotifications.cancel({ notifications: [1, 2, 3, 9].map(id => ({ id })) }).catch(() => {});

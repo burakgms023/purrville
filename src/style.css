@@ -441,3 +441,10 @@ body[data-scene=kitchen] { background: #ff9fc6 url('./assets/kitchen.svg') cente
 @keyframes catspin { to { transform: rotate(360deg); } }
 .mascot .love { position: absolute; top: 10%; font-style: normal; font-size: 26px; color: #ff6b9a; text-shadow: 0 2px 4px #3b1f5c55; animation: floatup 1s ease-out forwards; pointer-events: none; }
 @keyframes floatup { from { opacity: 1; transform: translateY(0) scale(.6); } to { opacity: 0; transform: translateY(-60px) scale(1.2); } }
+
+/* unlock-all paywall */
+.paywall { text-align: center; }
+.paywall .pw-ico svg { width: 72px; height: 72px; }
+.paywall .d { margin: 6px 0 14px; line-height: 1.4; }
+.paywall .err { color: #e8364f; font-weight: 800; }
+.lvl.paid { background: #ffd23f40; }

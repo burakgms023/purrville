@@ -107,6 +107,8 @@ export const EN = {
 export const tl = (lng, s, vars = {}) => {
   let r = lng === 'tr' ? s : EN[s] ?? s;
   for (const k in vars) r = r.replaceAll(`{${k}}`, vars[k]);
+  // English singular for a goal of one: "Finish 1 Memory Cards level", "Clear 1 table"
+  if (lng === 'en' && vars.g === 1) r = r.replace(/\b(levels|tables)\b/, w => w.slice(0, -1));
   return r;
 };
 export const t = (s, vars) => tl(lang(), s, vars);

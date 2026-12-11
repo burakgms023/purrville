@@ -445,21 +445,17 @@ function recordResult(game, score, rows, title) {
   result({ title, rows, record: { score, isNew }, missions: track(`run:${game}`, score), onAgain: () => go(() => play(game, { special: true }), true) });
 }
 
-function countdown(label, secs, done) {
-  const o = document.createElement('div');
-  o.className = 'overlay';
-  o.style.background = 'transparent'; o.style.pointerEvents = 'none';
-  o.innerHTML = `<div class="count"><div class="n num"></div><div class="l h">${label}</div></div>`;
-  document.body.append(o);
+// a countdown in the status line above the board, so it never covers a card the child must memorize
+function countdown(el, label, secs, done) {
   let n = secs, t;
   const tick = () => {
-    if (n === 0) { o.remove(); done(); return; }
-    o.querySelector('.n').textContent = n--;
+    if (n === 0) { el.textContent = ''; done(); return; }
+    el.textContent = `${label} ${n--}`;
     sfx.tick();
     t = setTimeout(tick, 1000);
   };
   tick();
-  return () => { clearTimeout(t); o.remove(); };
+  return () => { clearTimeout(t); el.textContent = ''; };
 }
 
 // ---------------- memory ----------------
@@ -473,6 +469,7 @@ function memory({ level, special }) {
       ${stat('clock', '#13b5a9', special ? t('Kalan') : t('Süre'), 'tm', fmt(secs))}
       ${stat(special ? 'check' : 'hand', '#ff7a45', special ? t('Çift') : t('Hamle'), 'mv', 0)}
     </div>
+    <div class="simon-status h watch" id="say"></div>
     <div class="board-wrap"><div class="board"></div></div>`;
   wireBack();
   const $ = s => app.querySelector(s);
@@ -512,7 +509,7 @@ function memory({ level, special }) {
       </button>`).join('');
     fit();
     speak(t('Resimleri ezberle!'));
-    stopCount = countdown('Ezberle!', cfg.preview, () => {
+    stopCount = countdown($('#say'), t('Ezberle!'), cfg.preview, () => {
       boardEl.querySelectorAll('.card').forEach(c => c.classList.remove('open'));
       sfx.flip(); lock = false; startTimer();
     });

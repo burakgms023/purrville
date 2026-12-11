@@ -117,9 +117,6 @@ body[data-scene=kitchen] { background: #ff9fc6 url('./assets/kitchen.svg') cente
 
 /* overlay */
 .overlay { position: fixed; inset: 0; display: grid; place-items: center; background: #3b1f5cb3; z-index: 10; padding: 24px; }
-.count { text-align: center; }
-.count .n { font-family: var(--head); font-size: 120px; line-height: 1; font-weight: 700; color: #fff; text-shadow: 0 6px 24px #3b1f5c99; }
-.count .l { display: inline-block; margin-top: 8px; padding: 6px 18px; border-radius: 12px; background: var(--accent); color: #fff; font-size: 24px; }
 .result { width: 100%; max-width: 380px; padding: 24px; text-align: center; }
 .result h2 { font-size: 34px; margin-bottom: 14px; }
 .result .info { margin: 18px 0; text-align: left; background: #faf5fd; box-shadow: none; }

@@ -214,7 +214,7 @@ function settings() {
         <div class="grow"><div class="mt">${t('İlerlemeyi sıfırla')}</div><div class="d">${t('Yıldızlar, rekorlar, görevler ve seçimler silinir')}</div></div>
         <button class="btn danger" id="reset">${t('Sıfırla')}</button></div>
     </div>
-    <p class="tagline small">Purrville · ${t('sürüm')} 1.1</p>`;
+    <p class="tagline small">Purrville · ${t('sürüm')} 1.2</p>`;
   wireBack();
   app.querySelector('#sw-sound').onclick = () => { sound.toggle(); sfx.tap(); go(settings, true); };
   app.querySelector('#sw-voice').onclick = () => { localStorage.setItem('voice', String(!voiceOn())); sfx.tap(); speak(t('Sesli anlatım açık')); go(settings, true); };

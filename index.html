@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <!-- tablets: lay the game out 560px wide (the column width) and let the screen scale it up to fill -->
+  <script>if (Math.min(screen.width, screen.height) >= 600) document.querySelector('meta[name=viewport]').content = 'width=560, viewport-fit=cover, user-scalable=no';</script>
   <meta name="theme-color" content="#0d1220">
   <title>Purrville</title>
 </head>

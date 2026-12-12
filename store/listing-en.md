@@ -42,3 +42,6 @@ A fun, safe and educational game for preschool and early school kids!
 
 ## Privacy policy
 https://burakgms023.github.io/purrville-privacy/
+
+## Contact email (developer / publisher)
+burakgms023@gmail.com

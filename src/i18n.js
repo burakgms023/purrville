@@ -14,6 +14,8 @@ export const EN = {
   'Kremalı bir pizza lütfen, peynir olmasın!': 'A creamy pizza, please. No cheese!',
   'Pesto soslu, peynirli bir pizza lütfen!': 'A pesto pizza with cheese, please!',
   'Pesto soslu bir pizza lütfen, peynir olmasın!': 'A pesto pizza, please. No cheese!',
+  'Güncelleme gerekli': 'Update required', 'Güncelle': 'Update',
+  "Oyunun yeni sürümü çıktı. Oynamaya devam etmek için Play Store'dan güncelle.": 'A new version of the game is out. Update it from the Play Store to keep playing.',
   // games
   'Hafıza Kartları': 'Memory Cards', 'Resimleri ezberle, çiftleri bul': 'Remember, then find pairs',
   'Zamana Karşı': 'Beat the Clock', 'Saatle yarış!': 'Race the clock!',

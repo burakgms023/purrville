@@ -7,6 +7,11 @@
     "LocalNotifications": {
       "smallIcon": "ic_stat_purrville",
       "iconColor": "#845EF7"
+    },
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "launchAutoHide": true,
+      "backgroundColor": "#8E4FDC"
     }
   }
 }

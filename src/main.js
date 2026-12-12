@@ -16,6 +16,7 @@ import { simonLevel, SIMON_ENDLESS, extendSeq, simonStars, dailyMissions, trackM
 import { GENTLE, gentleStars, COSTUME_COST } from './logic.js';
 import { LEVELS, BACKS, memoryLevel, rushBoard, makeDeck, memoryStars, pizzaLevel, endlessOrder, SAUCES, TOPPINGS, makeOrder, samePizza, pizzaStars, unlocked } from './logic.js';
 import { sfx, sound } from './audio.js';
+import { forceUpdate } from './update.js';
 
 const app = document.getElementById('app');
 const SAUCE_TR = { tomato: t('Domates sos'), cream: t('Krema sos'), pesto: t('Pesto sos') };
@@ -213,7 +214,7 @@ function settings() {
         <div class="grow"><div class="mt">${t('İlerlemeyi sıfırla')}</div><div class="d">${t('Yıldızlar, rekorlar, görevler ve seçimler silinir')}</div></div>
         <button class="btn danger" id="reset">${t('Sıfırla')}</button></div>
     </div>
-    <p class="tagline small">Purrville · ${t('sürüm')} 1.0</p>`;
+    <p class="tagline small">Purrville · ${t('sürüm')} 1.1</p>`;
   wireBack();
   app.querySelector('#sw-sound').onclick = () => { sound.toggle(); sfx.tap(); go(settings, true); };
   app.querySelector('#sw-voice').onclick = () => { localStorage.setItem('voice', String(!voiceOn())); sfx.tap(); speak(t('Sesli anlatım açık')); go(settings, true); };
@@ -861,3 +862,4 @@ scheduleReminders(!!dailyState().chest);
 history.replaceState({}, '');
 stack.push(home);
 home();
+forceUpdate();

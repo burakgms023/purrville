@@ -30,7 +30,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .panel { background: var(--panel); color: var(--ink); border-radius: 14px; box-shadow: var(--shadow); }
 
 body[data-scene=kitchen] { background: #ff9fc6 url('./assets/kitchen.svg') center bottom / cover no-repeat; }
-.screen-title, .logo { text-shadow: 0 3px 12px #3b1f5c66; }
+.screen-title, .logo { text-shadow: 0 0 2px #3b1f5ccc, 0 2px 3px #3b1f5c99, 0 3px 12px #3b1f5c66; }
 /* text drawn straight on the scene: a soft dark shadow keeps it readable on sky and grass */
 .tagline, .label, .col-desc { color: #fff; text-shadow: 0 1px 2px #3b1f5ccc, 0 2px 12px #3b1f5c99; }
 
@@ -441,3 +441,9 @@ body[data-scene=kitchen] { background: #ff9fc6 url('./assets/kitchen.svg') cente
 @keyframes catspin { to { transform: rotate(360deg); } }
 .mascot .love { position: absolute; top: 10%; font-style: normal; font-size: 26px; color: #ff6b9a; text-shadow: 0 2px 4px #3b1f5c55; animation: floatup 1s ease-out forwards; pointer-events: none; }
 @keyframes floatup { from { opacity: 1; transform: translateY(0) scale(.6); } to { opacity: 0; transform: translateY(-60px) scale(1.2); } }
+
+#mustUpdate { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 32px; text-align: center; background: #f6effc; color: var(--ink); }
+#mustUpdate h2 { font-family: var(--head); font-size: 30px; margin: 0; }
+#mustUpdate p { color: var(--muted); max-width: 300px; margin: 0; }
+#mustUpdate .btn { width: 100%; max-width: 300px; }
+#mustUpdate .upd-cat { width: 130px; }

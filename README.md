@@ -44,8 +44,8 @@
 ## Under the hood
 
 - **Rules without the DOM.** `src/logic.js` holds the pure game rules (level sizes, pizza orders, color mixes, sequences) and `test/logic.test.js` checks them with `npm test`.
-- **A recorded voice, not robot TTS.** Every sentence in `src/phrases.js` is recorded once in Turkish and English by `tools/voice.mjs` (Gemini TTS) and shipped as MP3s in `public/voice/`. Device text-to-speech is only the fallback.
-- **Painted art.** Scenes, the kitty's outfits, card pictures and backs, pizza layers and boards are gouache-style images made in Google Flow and cut into WebPs by `tools/slice-art.py`; only the small UI icons are SVG.
+- **Spoken instructions.** Every sentence in `src/phrases.js` ships as a Turkish and an English MP3 in `public/voice/`. Device text-to-speech is only the fallback.
+- **Gouache-style art.** Scenes, the kitty's outfits, card pictures and backs, pizza layers and boards are images cut into WebPs by `tools/slice-art.py`; only the small UI icons are SVG.
 - **Store-ready.** Language follows the phone, daily reminders through local notifications, and store screenshots rendered by `tools/store-shots.mjs`.
 
 ## Project layout

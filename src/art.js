@@ -1,4 +1,4 @@
-// Painted art: one transparent webp per picture in public/art/, cut from the Google Flow sheets by tools/slice-art.py.
+// Painted art: one transparent webp per picture in public/art/, cut from the art sheets by tools/slice-art.py.
 export const PICTURES = ['apple', 'strawberry', 'watermelon', 'cherry', 'orange', 'carrot', 'sun', 'star', 'fish', 'balloon', 'cat', 'butterfly', 'dog', 'bunny', 'frog', 'owl', 'car', 'rocket', 'iceCream', 'flower', 'dino', 'ball', 'plane'];
 export const artImg = name => `<img src="art/${name}.webp" alt="" draggable="false">`;
 

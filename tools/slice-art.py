@@ -1,4 +1,4 @@
-# Cuts the Google Flow sheets (objects on flat magenta) into transparent webp files in public/art/.
+# Cuts the art sheets (objects on flat magenta) into transparent webp files in public/art/.
 #   python tools/slice-art.py <folder with town.jpg kitchen.jpg and the sheets below as jpg>
 # Needs opencv-python, numpy, pillow.
 import os, sys, cv2, numpy as np

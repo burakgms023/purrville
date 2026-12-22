@@ -5,3 +5,4 @@ android/keystore.properties
 
 .env
 voice-samples/
+tools/voice.mjs

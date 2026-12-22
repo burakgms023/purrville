@@ -1,15 +1,15 @@
 import '@fontsource/nunito/600.css';
 import '@fontsource/nunito/800.css';
 import '@fontsource/nunito/900.css';
-import '@fontsource/fredoka/500.css';
-import '@fontsource/fredoka/600.css';
-import '@fontsource/fredoka/700.css';
+import '@fontsource/grandstander/600.css';
+import '@fontsource/grandstander/700.css';
+import '@fontsource/grandstander/800.css';
 import './style.css';
 import { speak, voiceOn } from './voice.js';
 import { t, lang } from './i18n.js';
 import { toppingLine } from './phrases.js';
 const tr = t;
-import { PICTURES, CARD_BACKS, BOARDS, COSTUMES, catSVG, emblemSVG, emblemURL, pictureSVG, pizzaSVG, toppingIcon, sauceIcon, cheeseIcon } from './art.js';
+import { PICTURES, CARD_BACKS, BOARDS, COSTUMES, catImg, artImg, artURL, pizzaSVG } from './art.js';
 import { scheduleReminders, notifOn } from './notify.js';
 import { PAINTS, mixColor, sameRecipe, colorName, paintLevel, PAINT_RUSH, closeness } from './logic.js';
 import { simonLevel, SIMON_ENDLESS, extendSeq, simonStars, dailyMissions, trackMission, MISSION_REWARD, DAILY_COUNT, CHEST_REWARD, shuffle } from './logic.js';
@@ -22,60 +22,57 @@ const app = document.getElementById('app');
 const SAUCE_TR = { tomato: t('Domates sos'), cream: t('Krema sos'), pesto: t('Pesto sos') };
 const TOP_TR = { pepperoni: t('Sucuk'), mushroom: t('Mantar'), olive: t('Zeytin'), pepper: t('Biber'), corn: t('Mısır'), tomatoSlice: t('Domates') };
 const GAMES = {
-  memory: { title: t('Hafıza Kartları'), desc: t('Resimleri ezberle, çiftleri bul'), tint: '#f1e6ff', mode: t('Zamana Karşı'), modeDesc: t('Saatle yarış!') },
-  pizza: { title: t('Pizza Atölyesi'), desc: t('Siparişe göre pizzayı hazırla'), tint: '#fff0e0', mode: t('Sonsuz Servis'), modeDesc: t('3 canın var, siparişler hızlanıyor') },
-  simon: { title: t('Sırayla Hatırla'), desc: t('Resimlere sırayla dokun'), tint: '#e3fafc', mode: t('Sonsuz Sıra'), modeDesc: t('Hata yapana kadar sırayı uzat') },
-  paint: { title: t('Renk Sihirbazı'), desc: t('Boyaları karıştır, rengi bul'), tint: '#fff4e6', mode: t('Renk Yarışı'), modeDesc: t('60 saniyede en çok rengi tuttur') },
+  memory: { title: t('Hafıza Kartları'), desc: t('Resimleri ezberle, çiftleri bul'), tint: '#efb73e', mode: t('Zamana Karşı'), modeDesc: t('Saatle yarış!') },
+  pizza: { title: t('Pizza Atölyesi'), desc: t('Siparişe göre pizzayı hazırla'), tint: '#d9583d', mode: t('Sonsuz Servis'), modeDesc: t('3 canın var, siparişler hızlanıyor') },
+  simon: { title: t('Sırayla Hatırla'), desc: t('Resimlere sırayla dokun'), tint: '#2b8a8f', mode: t('Sonsuz Sıra'), modeDesc: t('Hata yapana kadar sırayı uzat') },
+  paint: { title: t('Renk Sihirbazı'), desc: t('Boyaları karıştır, rengi bul'), tint: '#7ba653', mode: t('Renk Yarışı'), modeDesc: t('60 saniyede en çok rengi tuttur') },
 };
 const PAINT_HEX = { r: '#e8364f', y: '#ffd43b', b: '#1c7ed6', w: '#ffffff' };
 const PAINT_TR = { r: t('Kırmızı'), y: t('Sarı'), b: t('Mavi'), w: t('Beyaz') };
-const dropSVG = c => `<svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1C10 1 2 11 2 16.5a8 8 0 0 0 16 0C18 11 10 1 10 1z" fill="${c}" stroke="#3b1f5c33" stroke-width="1.2"/><ellipse cx="7" cy="16" rx="2" ry="3" fill="#fff" opacity=".45"/></svg>`;
-const potSVG = c => `<svg viewBox="0 0 48 48" aria-hidden="true">
-  <path d="M10 16h28l-2.5 24a4 4 0 0 1-4 3.6H16.5a4 4 0 0 1-4-3.6z" fill="${c}" stroke="#3b1f5c26" stroke-width="1.5"/>
-  <path d="M14 16v6a3 3 0 0 0 6 0v-2a3 3 0 0 0 6 0v4a3 3 0 0 0 6 0v-8z" fill="${c}"/>
-  <rect x="7" y="11" width="34" height="7" rx="3.5" fill="#fff" stroke="#3b1f5c33" stroke-width="1.5"/>
-  <path d="M15 27v9" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>`;
-const PAD_COLORS = ['#ff6b9d', '#4dabf7', '#ffd43b', '#51cf66', '#b197fc', '#ff922b', '#22b8cf', '#f783ac', '#94d82d'];
-const gameArt = id => id === 'memory' ? pictureSVG('cat')
-  : id === 'simon' ? `<svg viewBox="0 0 100 100">${PAD_COLORS.slice(0, 4).map((c, i) => `<rect x="${i % 2 ? 53 : 7}" y="${i > 1 ? 53 : 7}" width="40" height="40" rx="11" fill="${c}"${i === 1 ? ' stroke="#fff" stroke-width="5"' : ' opacity=".85"'}/>`).join('')}</svg>`
-  : id === 'paint' ? `<svg viewBox="0 0 100 100"><path d="M50 10C24 10 8 28 8 50c0 22 16 40 38 40 8 0 10-6 6-11s-2-12 6-12h12c14 0 22-8 22-20C92 26 74 10 50 10z" fill="#ffe8cc" stroke="#e8a04a" stroke-width="3"/>
-      <circle cx="30" cy="40" r="8" fill="${PAINT_HEX.r}"/><circle cx="48" cy="28" r="8" fill="${PAINT_HEX.y}"/><circle cx="68" cy="36" r="8" fill="${PAINT_HEX.b}"/><circle cx="28" cy="62" r="8" fill="#51cf66"/></svg>`
-  : pizzaSVG({ sauce: 'tomato', cheese: true, toppings: ['pepperoni', 'olive'] }, true);
+const dropSVG = c => `<svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1C10 1 2 11 2 16.5a8 8 0 0 0 16 0C18 11 10 1 10 1z" fill="${c}" stroke="#17343a33" stroke-width="1.2"/><ellipse cx="7" cy="16" rx="2" ry="3" fill="#fff" opacity=".45"/></svg>`;
+const PAD_COLORS = ['#dc5a3e', '#3f8fbd', '#efb73e', '#6fa04c', '#9a5f8f', '#ee8a3a', '#2fa7a0', '#a8754c', '#8cc6d8'];
+// the picture pads of the game itself, with one of them lit
+const padsSVG = `<svg viewBox="0 0 100 100" aria-hidden="true">${[['bunny', 0, 1, 1], ['fish', 1, 53, 1], ['star', 2, 1, 53], ['frog', 4, 53, 53]].map(([pic, c, x, y]) => {
+  const on = pic === 'star';
+  return `<rect x="${x}" y="${y}" width="46" height="46" rx="9" fill="${PAD_COLORS[c]}" stroke="#fff" stroke-width="${on ? 4 : 0}"/><circle cx="${x + 23}" cy="${y + 23}" r="18.5" fill="${on ? '#ffe58a' : '#fffdf7'}"/><image href="art/${pic}.webp" x="${x + 8}" y="${y + 8}" width="30" height="30"/>`;
+}).join('')}</svg>`;
+const gameArt = id => ({ memory: () => artImg('cat'), simon: () => padsSVG, paint: () => artImg('palette'),
+  pizza: () => pizzaSVG({ sauce: 'tomato', cheese: true, toppings: ['pepperoni', 'olive'] }, true) })[id]();
 
 const STAR_D = 'M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8l-6.3 3.6 1.5-7.1L1.8 9.4 9 8.6z';
 const CI = {
-  back: '<svg viewBox="0 0 24 24"><path d="M10.5 4.5L3 12l7.5 7.5V15H20a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-9.5z" fill="#ffd23f" %W%/></svg>',
-  help: '<svg viewBox="0 0 24 24"><path d="M12 2.5c-3.4 0-6 2.2-6 5.3h3.6c0-1.2 1-2 2.4-2s2.4.8 2.4 1.9c0 1-.6 1.5-1.8 2.2-1.6.9-2.4 2-2.4 3.8v.8h3.4v-.5c0-1 .4-1.5 1.6-2.2 1.6-.9 2.8-2.1 2.8-4.3 0-3-2.6-5-6-5z" fill="#ffd23f" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><circle cx="11.8" cy="19.2" r="2.3" fill="#ffd23f" stroke="#fff" stroke-width="1.4"/></svg>',
-  speaker: '<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3z" fill="#845ef7" %W%/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" stroke="#ff8fb5" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
-  eraser: '<svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-9 9H6l-3-3z" fill="#ff8fb5" %W%/><path d="M9 9l6 6" stroke="#fff" stroke-width="1.6"/><path d="M11.5 18.5H21" stroke="#c4b5d9" stroke-width="2" stroke-linecap="round"/></svg>',
+  back: '<svg viewBox="0 0 24 24"><path d="M10.5 4.5L3 12l7.5 7.5V15H20a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-9.5z" fill="#efb73e" %W%/></svg>',
+  help: '<svg viewBox="0 0 24 24"><path d="M12 2.5c-3.4 0-6 2.2-6 5.3h3.6c0-1.2 1-2 2.4-2s2.4.8 2.4 1.9c0 1-.6 1.5-1.8 2.2-1.6.9-2.4 2-2.4 3.8v.8h3.4v-.5c0-1 .4-1.5 1.6-2.2 1.6-.9 2.8-2.1 2.8-4.3 0-3-2.6-5-6-5z" fill="#efb73e" stroke="#17343a" stroke-width="1.5" stroke-linejoin="round"/><circle cx="11.8" cy="19.2" r="2.3" fill="#efb73e" stroke="#17343a" stroke-width="1.5"/></svg>',
+  speaker: '<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3z" fill="#2b8a8f" %W%/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" stroke="#dc5a3e" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
+  eraser: '<svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-9 9H6l-3-3z" fill="#dc5a3e" %W%/><path d="M9 9l6 6" stroke="#fff" stroke-width="1.6"/><path d="M11.5 18.5H21" stroke="#a99f8a" stroke-width="2" stroke-linecap="round"/></svg>',
   flame: '<svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 1.5-4.5 3-6 .3 2 1 3 2 3.5C11 9 10.5 5 12 2z" fill="#ff922b" %W%/><path d="M12 13c1.5 1.5 3 2.5 3 4.5a3 3 0 0 1-6 0c0-1.5 1-2.5 3-4.5z" fill="#ffd43b"/></svg>',
-  undo: '<svg viewBox="0 0 24 24"><path d="M9 4L3.5 9.5 9 15v-3.5h5a3.5 3.5 0 0 1 0 7h-2v3h2a6.5 6.5 0 0 0 0-13H9z" fill="#ffd23f" %W%/></svg>',
-  trash: '<svg viewBox="0 0 24 24"><path d="M5.5 8h13l-1.2 12a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.8z" fill="#38d9c5" %W%/><rect x="3.5" y="4.5" width="17" height="3.5" rx="1.5" fill="#22b8cf" %W%/><path d="M10 11.5v6M14 11.5v6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  undo: '<svg viewBox="0 0 24 24"><path d="M9 4L3.5 9.5 9 15v-3.5h5a3.5 3.5 0 0 1 0 7h-2v3h2a6.5 6.5 0 0 0 0-13H9z" fill="#efb73e" %W%/></svg>',
+  trash: '<svg viewBox="0 0 24 24"><path d="M5.5 8h13l-1.2 12a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.8z" fill="#3fa9a2" %W%/><rect x="3.5" y="4.5" width="17" height="3.5" rx="1.5" fill="#3f8fbd" %W%/><path d="M10 11.5v6M14 11.5v6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>',
   check: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#51cf66" %W%/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  home: '<svg viewBox="0 0 24 24"><path d="M3 11L12 3l9 8v9.5a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="#ff8fb5" %W%/><path d="M9.5 21.5v-5h5v5" fill="#ffd23f"/></svg>',
-  replay: '<svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 1-8.2 10.6l3-.8A5.4 5.4 0 1 0 12 6.6V9.5L7 5l5-4.5z" fill="#845ef7" %W%/></svg>',
-  next: '<svg viewBox="0 0 24 24"><path d="M6 3.5l13 8.5-13 8.5z" fill="#ffd23f" %W%/></svg>',
+  home: '<svg viewBox="0 0 24 24"><path d="M3 11L12 3l9 8v9.5a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="#dc5a3e" %W%/><path d="M9.5 21.5v-5h5v5" fill="#efb73e"/></svg>',
+  replay: '<svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 1-8.2 10.6l3-.8A5.4 5.4 0 1 0 12 6.6V9.5L7 5l5-4.5z" fill="#2b8a8f" %W%/></svg>',
+  next: '<svg viewBox="0 0 24 24"><path d="M6 3.5l13 8.5-13 8.5z" fill="#efb73e" %W%/></svg>',
 };
-for (const k in CI) CI[k] = CI[k].replaceAll('%W%', 'stroke="#fff" stroke-width="1.4" stroke-linejoin="round"');
+for (const k in CI) CI[k] = CI[k].replaceAll('%W%', 'stroke="#17343a" stroke-width="1.5" stroke-linejoin="round"');
 const ICON = {
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   soundOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>',
   soundOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
-  lockBadge: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3b1f5ccc"/><path d="M8.5 11V9a3.5 3.5 0 0 1 7 0v2" stroke="#fff" stroke-width="2" fill="none"/><rect x="7" y="10.5" width="10" height="8" rx="2" fill="#ffd23f" stroke="#fff" stroke-width="1.3"/><circle cx="12" cy="14.5" r="1.3" fill="#3b1f5c"/></svg>',
-  starBig: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.8 5.8 6.3.8-4.6 4.4 1.2 6.3L12 16.8l-5.7 3 1.2-6.3-4.6-4.4 6.3-.8z" fill="#ffd23f" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.6 9.8l2-.3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/></svg>',
-  cup: '<svg viewBox="0 0 24 24"><path d="M6 4h12v5a6 6 0 0 1-12 0z" fill="#ffd23f" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 6H3.5v1.5A3.5 3.5 0 0 0 7 11M18 6h2.5v1.5A3.5 3.5 0 0 1 17 11" stroke="#ff8fb5" stroke-width="1.8" fill="none"/><rect x="10.5" y="14.5" width="3" height="3.5" fill="#ffc933"/><rect x="7" y="18" width="10" height="3.5" rx="1.2" fill="#38d9c5" stroke="#fff" stroke-width="1.3"/><path d="M12 6.2l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="#fff"/></svg>',
-  hand: '<svg viewBox="0 0 24 24"><path d="M9 11V4.5a1.6 1.6 0 0 1 3.2 0V10l.2-1.3a1.6 1.6 0 0 1 3.1.4V11a1.6 1.6 0 0 1 3 .6V16a6 6 0 0 1-6 6h-.8a6 6 0 0 1-4.6-2.2L3.6 16a1.6 1.6 0 0 1 2.4-2l3 2.4z" fill="#ffd8a8" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+  lockBadge: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#17343a"/><path d="M8.5 11V9a3.5 3.5 0 0 1 7 0v2" stroke="#fff" stroke-width="2" fill="none"/><rect x="7" y="10.5" width="10" height="8" rx="2" fill="#efb73e" stroke="#17343a" stroke-width="1.5"/><circle cx="12" cy="14.5" r="1.3" fill="#17343a"/></svg>',
+  starBig: artImg('star'),
+  cup: '<svg viewBox="0 0 24 24"><path d="M6 4h12v5a6 6 0 0 1-12 0z" fill="#efb73e" stroke="#17343a" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 6H3.5v1.5A3.5 3.5 0 0 0 7 11M18 6h2.5v1.5A3.5 3.5 0 0 1 17 11" stroke="#dc5a3e" stroke-width="1.8" fill="none"/><rect x="10.5" y="14.5" width="3" height="3.5" fill="#ffc933"/><rect x="7" y="18" width="10" height="3.5" rx="1.2" fill="#3fa9a2" stroke="#17343a" stroke-width="1.5"/><path d="M12 6.2l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="#fff"/></svg>',
+  hand: '<svg viewBox="0 0 24 24"><path d="M9 11V4.5a1.6 1.6 0 0 1 3.2 0V10l.2-1.3a1.6 1.6 0 0 1 3.1.4V11a1.6 1.6 0 0 1 3 .6V16a6 6 0 0 1-6 6h-.8a6 6 0 0 1-4.6-2.2L3.6 16a1.6 1.6 0 0 1 2.4-2l3 2.4z" fill="#ffd8a8" stroke="#17343a" stroke-width="1.5" stroke-linejoin="round"/></svg>',
   play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
   lock: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>',
   star: `<svg class="ico-star" viewBox="0 0 24 24"><path d="${STAR_D}"/></svg>`,
   trophy: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm0 4H6v1a2 2 0 0 0 1 1.7zm10 0v2.7A2 2 0 0 0 18 8V7z"/></svg>',
   // settings: colorful sliders (friendlier for kids than a cog)
-  gear: '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" stroke="#fff" stroke-width="2.2" opacity=".9"/><circle cx="9" cy="6" r="2.8" fill="#ffd23f" stroke="#fff" stroke-width="1.4"/><circle cx="15.5" cy="12" r="2.8" fill="#ff8fb5" stroke="#fff" stroke-width="1.4"/><circle cx="7" cy="18" r="2.8" fill="#38d9c5" stroke="#fff" stroke-width="1.4"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" stroke="#17343a" stroke-width="2.2" opacity=".9"/><circle cx="9" cy="6" r="2.8" fill="#efb73e" stroke="#17343a" stroke-width="1.5"/><circle cx="15.5" cy="12" r="2.8" fill="#dc5a3e" stroke="#17343a" stroke-width="1.5"/><circle cx="7" cy="18" r="2.8" fill="#3fa9a2" stroke="#17343a" stroke-width="1.5"/></svg>',
   // collection: a fanned hand of cards with a star on the front one
-  cards: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="10" height="14" rx="2.2" fill="#38d9c5" stroke="#fff" stroke-width="1.3" transform="rotate(-16 8 12)"/><rect x="11" y="5" width="10" height="14" rx="2.2" fill="#ff8fb5" stroke="#fff" stroke-width="1.3" transform="rotate(16 16 12)"/><rect x="7" y="4" width="10" height="15" rx="2.2" fill="#ffd23f" stroke="#fff" stroke-width="1.3"/><path d="M12 7.6l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.3-2.3 1.3.5-2.5-1.8-1.7 2.5-.3z" fill="#fff"/></svg>',
-  chest: '<svg viewBox="0 0 48 48"><path d="M6 20h36v20a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#c97b3a"/><path d="M6 20a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v4H6z" fill="#e8964e"/><path d="M6 24h36v4H6z" fill="#ffc933"/><rect x="20" y="22" width="8" height="10" rx="2" fill="#ffd43b" stroke="#c98a00" stroke-width="1.5"/><path d="M14 12v31M34 12v31" stroke="#a65e24" stroke-width="2.5"/></svg>',
+  cards: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="10" height="14" rx="2.2" fill="#3fa9a2" stroke="#17343a" stroke-width="1.5" transform="rotate(-16 8 12)"/><rect x="11" y="5" width="10" height="14" rx="2.2" fill="#dc5a3e" stroke="#17343a" stroke-width="1.5" transform="rotate(16 16 12)"/><rect x="7" y="4" width="10" height="15" rx="2.2" fill="#efb73e" stroke="#17343a" stroke-width="1.5"/><path d="M12 7.6l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.3-2.3 1.3.5-2.5-1.8-1.7 2.5-.3z" fill="#fff"/></svg>',
+  chest: '<svg viewBox="0 0 48 48"><path d="M6 20h36v20a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#c97b3a"/><path d="M6 20a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v4H6z" fill="#e8964e"/><path d="M6 24h36v4H6z" fill="#ffc933"/><rect x="20" y="22" width="8" height="10" rx="2" fill="#efb73e" stroke="#c98a00" stroke-width="1.5"/><path d="M14 12v31M34 12v31" stroke="#a65e24" stroke-width="2.5"/></svg>',
   bell: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v4l-2 3v1h16v-1l-2-3V8a6 6 0 0 0-6-6zm0 20a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22z"/></svg>',
-  gift: '<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#ff6b9d"/><rect x="2" y="7" width="20" height="5" rx="1.5" fill="#ff8fb5"/><rect x="10.5" y="7" width="3" height="14" fill="#ffd43b"/><path d="M12 7C9 2 5 4 7 7M12 7c3-5 7-3 5 0" stroke="#ffd43b" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  gift: '<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#dc5a3e"/><rect x="2" y="7" width="20" height="5" rx="1.5" fill="#dc5a3e"/><rect x="10.5" y="7" width="3" height="14" fill="#ffd43b"/><path d="M12 7C9 2 5 4 7 7M12 7c3-5 7-3 5 0" stroke="#efb73e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
   heart: '<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>',
 };
 // HUD: a value box with a round colored badge on top, so kids read the icon rather than the label
@@ -124,12 +121,9 @@ const claimable = () => {
 };
 const record = game => load(`rec:${game}`, 0);
 function applyBack() {
-  const b = CARD_BACKS[load('back', 0)] || CARD_BACKS[0];
-  document.body.style.setProperty('--back-bg', b.css);
-  document.body.style.setProperty('--back-mark', b.mark);
-  document.body.style.setProperty('--back-emblem', emblemURL(b));
-  const bd = BOARDS[load('board', 0)] || BOARDS[0];
-  document.body.style.setProperty('--board-bg', bd.bg);
+  const pick = (key, list) => artURL(`${key}-${list[load(key, 0)] ? load(key, 0) : 0}`);
+  document.body.style.setProperty('--back-bg', pick('back', CARD_BACKS));
+  document.body.style.setProperty('--board-bg', pick('board', BOARDS));
 }
 
 // ---------- navigation: a screen stack mirrored in history so Android back steps back ----------
@@ -155,6 +149,7 @@ const tap = (el, fn) => el.addEventListener('click', () => { sfx.tap(); fn(); })
 
 // ---------------- home ----------------
 function home() {
+  document.body.dataset.scene = 'home';
   const total = totalStars();
   app.innerHTML = `
     <div class="top home-top">
@@ -163,7 +158,7 @@ function home() {
         <button class="side-btn" id="col" aria-label="${t('Koleksiyon')}">${ICON.cards}</button>
         <button class="side-btn" id="set" aria-label="${t('Ayarlar')}">${ICON.gear}</button>
       </div></div>
-    <div class="hero"><h1 class="logo">PURR<br><span>VILLE</span></h1><div class="mascot">${catSVG(load('outfit', 0))}</div></div>
+    <div class="hero"><h1 class="logo">Purrville</h1><div class="mascot">${catImg(load('outfit', 0))}</div></div>
     <div class="home-list">
     <button class="daily-strip panel" id="daily">
       <div class="gift">${ICON.gift}${claimable() ? `<i class="dot">${claimable()}</i>` : ''}</div>
@@ -172,11 +167,9 @@ function home() {
       <div class="arrow">›</div>
     </button>
     ${Object.entries(GAMES).map(([id, g]) => `
-      <button class="game-card panel" data-game="${id}" style="--strip:${g.tint}">
-        <div class="thumb">${gameArt(id)}</div>
-        <div><div class="t h">${g.title}</div><div class="d">${g.desc}</div>
-          <div class="best num">${ICON.star}${starSum(id)} / ${LEVELS * 3}</div></div>
-        <div class="arrow">›</div>
+      <button class="tile panel" data-game="${id}" style="--strip:${g.tint}">
+        <div class="art">${gameArt(id)}</div>
+        <div class="t h">${g.title}</div><div class="best num">${ICON.star}${starSum(id)} / ${LEVELS * 3}</div>
       </button>`).join('')}
     </div>`;
   // the cat answers every tap: a meow and a different little trick each time
@@ -214,11 +207,11 @@ function settings() {
         <div class="grow"><div class="mt">${t('İlerlemeyi sıfırla')}</div><div class="d">${t('Yıldızlar, rekorlar, görevler ve seçimler silinir')}</div></div>
         <button class="btn danger" id="reset">${t('Sıfırla')}</button></div>
     </div>
-    <p class="tagline small">Purrville · ${t('sürüm')} 1.2</p>`;
+    <p class="tagline small">Purrville · ${t('sürüm')} 1.3</p>`;
   wireBack();
   app.querySelector('#sw-sound').onclick = () => { sound.toggle(); sfx.tap(); go(settings, true); };
   app.querySelector('#sw-voice').onclick = () => { localStorage.setItem('voice', String(!voiceOn())); sfx.tap(); speak(t('Sesli anlatım açık')); go(settings, true); };
-  app.querySelector('#sw-notif').onclick = () => parentGate(() => { localStorage.setItem('notif', String(!notifOn())); scheduleReminders(!!dailyState().chest, true); go(settings, true); });
+  app.querySelector('#sw-notif').onclick = () => parentGate(() => { localStorage.setItem('notif', String(!notifOn())); scheduleReminders(!!dailyState().chest, true).then(() => go(settings, true)); });
   app.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { localStorage.setItem('lang', b.dataset.lang); location.reload(); });
   const reset = app.querySelector('#reset');
   reset.onclick = () => parentGate(() => {
@@ -331,14 +324,14 @@ function hub(game) {
     <div class="top">${backBtn()}<button class="icon-btn help" id="help" aria-label="${t('Nasıl oynanır')}">${CI.help}</button></div>
     <div class="hub-head"><div class="thumb big" style="background:${g.tint}">${gameArt(game)}</div>
       <h2 class="screen-title h">${g.title}</h2></div>
-    <button class="game-card panel" id="adv" style="--strip:#e6fcf5">
+    <button class="game-card panel" id="adv" style="--strip:#2b8a8f">
       <div class="thumb">${ICON.starBig}</div>
       <div class="grow"><div class="t h">${t('Macera')}</div><div class="d">${t('{n} bölüm, gittikçe zorlaşıyor', { n: LEVELS })}</div>
         <div class="progress"><i style="width:${done / LEVELS * 100}%"></i></div>
         <div class="d num">${t('{a} / {b} bölüm', { a: done, b: LEVELS })}</div></div>
       <div class="arrow">›</div>
     </button>
-    <button class="game-card panel" id="mode" style="--strip:#fff4cc">
+    <button class="game-card panel" id="mode" style="--strip:#efb73e">
       <div class="thumb">${ICON.cup}</div>
       <div class="grow"><div class="t h">${g.mode}</div><div class="d">${g.modeDesc}</div>
         <div class="best num">${t('Rekor: {n}', { n: record(game) })}</div></div>
@@ -373,6 +366,8 @@ const play = (game, mode) => ({ memory, pizza, simon, paint })[game](mode);
 // ---------------- collection ----------------
 function collection() {
   const total = totalStars();
+  // a locked item is still drawn, faded under a lock, so kids see what they are collecting for
+  const shut = open => open ? '' : ' shut', lock = open => open ? '' : ICON.lockBadge;
   const section = (title, desc, items, key, swatch, cost = BACKS) => {
     const sel = load(key, 0);
     return `<div class="col-head"><div class="label">${title}</div><div class="col-desc">${desc}</div></div>
@@ -389,11 +384,11 @@ function collection() {
     <p class="tagline">${t('Bölümlerden yıldız topla, oyunlarını süsle')}</p>
     <div class="col-scroll">
       ${section(t('Kedinin kıyafetleri'), t('Ana sayfadaki kedi bunu giyer'), COSTUMES, 'outfit',
-        (c, open) => `<div class="swatch round cat-sw">${open ? catSVG(COSTUMES.indexOf(c)) : ICON.lockBadge}</div>`, COSTUME_COST)}
+        (c, open) => `<div class="swatch round cat-sw${shut(open)}">${catImg(COSTUMES.indexOf(c))}${lock(open)}</div>`, COSTUME_COST)}
       ${section(t('Kart arkaları'), t('Hafıza oyununda kartların arkası böyle görünür'), CARD_BACKS, 'back',
-        (b, open) => `<div class="swatch" style="background:${b.css}">${open ? emblemSVG(b) : ICON.lockBadge}</div>`)}
+        (b, open) => `<div class="swatch${shut(open)}" style="background-image:${artURL(`back-${CARD_BACKS.indexOf(b)}`)}">${lock(open)}</div>`)}
       ${section(t('Pizza tahtaları'), t('Pizza Atölyesi’nde pizzan bu tahtada hazırlanır'), BOARDS, 'board',
-        (b, open) => `<div class="swatch round board-sw" style="background:${b.bg} center / 100% 100%">${open ? `<div class="mini-pizza">${pizzaSVG({ sauce: 'tomato', cheese: true, toppings: ['pepperoni', 'olive'] }, true)}</div>` : ICON.lockBadge}</div>`)}
+        (b, open) => `<div class="swatch round board-sw${shut(open)}" style="background-image:${artURL(`board-${BOARDS.indexOf(b)}`)}"><div class="mini-pizza">${pizzaSVG({ sauce: 'tomato', cheese: true, toppings: ['pepperoni', 'olive'] }, true)}</div>${lock(open)}</div>`)}
     </div>`;
   wireBack();
   app.querySelectorAll('.back-item:not([disabled])').forEach(b => tap(b, () => {
@@ -466,9 +461,9 @@ function memory({ level, special }) {
 
   app.innerHTML = `
     <div class="hud">${backBtn()}
-      ${stat(special ? 'cards' : 'flag', '#845ef7', special ? t('Masa') : t('Bölüm'), 'lv', special ? 1 : level)}
-      ${stat('clock', '#13b5a9', special ? t('Kalan') : t('Süre'), 'tm', fmt(secs))}
-      ${stat(special ? 'check' : 'hand', '#ff7a45', special ? t('Çift') : t('Hamle'), 'mv', 0)}
+      ${stat(special ? 'cards' : 'flag', '#2b8a8f', special ? t('Masa') : t('Bölüm'), 'lv', special ? 1 : level)}
+      ${stat('clock', '#2b8a8f', special ? t('Kalan') : t('Süre'), 'tm', fmt(secs))}
+      ${stat(special ? 'check' : 'hand', '#dc5a3e', special ? t('Çift') : t('Hamle'), 'mv', 0)}
     </div>
     <div class="simon-status h watch" id="say"></div>
     <div class="board-wrap"><div class="board"></div></div>`;
@@ -502,11 +497,11 @@ function memory({ level, special }) {
 
   const deal = () => {
     cfg = special ? rushBoard(board) : cfg0;
-    deck = makeDeck(Object.keys(PICTURES), cfg.pairs);
+    deck = makeDeck(PICTURES, cfg.pairs);
     first = null; lock = true; found = 0; moves = 0;
     boardEl.innerHTML = deck.map((p, i) => `
       <button class="card open" data-i="${i}" aria-label="${t('Kart')}">
-        <div class="inner"><div class="face back"></div><div class="face front">${pictureSVG(p)}</div></div>
+        <div class="inner"><div class="face back"></div><div class="face front">${artImg(p)}</div></div>
       </button>`).join('');
     fit();
     speak(t('Resimleri ezberle!'));
@@ -559,16 +554,16 @@ function pizza({ level, special }) {
 
   app.innerHTML = `
     <div class="hud">${backBtn()}
-      ${stat('ticket', '#ff7a45', special ? t('Servis') : t('Sipariş'), 'oi')}
-      ${stat(special ? 'heart' : 'check', special ? '#ff5a7a' : '#2fb35b', special ? t('Can') : t('Doğru'), 'ok')}
-      ${stat('clock', '#13b5a9', t('Süre'), 'tm', '—')}
+      ${stat('ticket', '#dc5a3e', special ? t('Servis') : t('Sipariş'), 'oi')}
+      ${stat(special ? 'heart' : 'check', special ? '#c8322b' : '#2fb35b', special ? t('Can') : t('Doğru'), 'ok')}
+      ${stat('clock', '#2b8a8f', t('Süre'), 'tm', '—')}
     </div>
     <div class="ticket panel"><div class="body"></div><div class="timebar"><i></i></div></div>
     <div class="table"><div class="pizza-big"></div></div>
     <div class="tray panel">
-      <span class="rl">${t('Sos ve peynir')}</span><div class="row">${SAUCES.map(s => `<button class="chip" data-sauce="${s}" aria-label="${SAUCE_TR[s]}">${sauceIcon(s)}</button>`).join('')}
-        <button class="chip" data-cheese aria-label="${t('Peynir')}">${cheeseIcon()}</button></div>
-      <span class="rl">${t('Malzeme')}</span><div class="row">${TOPPINGS.map(t => `<button class="chip" data-top="${t}" aria-label="${TOP_TR[t]}">${toppingIcon(t)}</button>`).join('')}</div>
+      <span class="rl">${t('Sos ve peynir')}</span><div class="row">${SAUCES.map(s => `<button class="chip" data-sauce="${s}" aria-label="${SAUCE_TR[s]}">${artImg(`sauce-${s}`)}</button>`).join('')}
+        <button class="chip" data-cheese aria-label="${t('Peynir')}">${artImg('cheese')}</button></div>
+      <span class="rl">${t('Malzeme')}</span><div class="row">${TOPPINGS.map(t => `<button class="chip" data-top="${t}" aria-label="${TOP_TR[t]}">${artImg(t)}</button>`).join('')}</div>
     </div>
     <div class="actions-row"><button class="btn" id="clr">${CI.eraser}${t('Temizle')}</button><button class="btn primary" id="bake">${CI.flame}${t('Fırına ver')}</button></div>`;
   wireBack();
@@ -579,9 +574,9 @@ function pizza({ level, special }) {
   const ticket = hidden => $('.ticket .body').innerHTML = `
     ${hidden ? '<div class="hidden-order">?</div>' : `<div class="mini">${pizzaSVG(order, true)}</div>`}
     <div><div class="tag">${t('Sipariş')}</div><ul>${hidden ? `<li class="h" style="font-size:19px">${t('Siparişi hatırla!')}</li>` : `
-      <li>${sauceIcon(order.sauce)}${SAUCE_TR[order.sauce]}</li>
-      ${order.cheese ? `<li>${cheeseIcon()}${t('Peynir')}</li>` : `<li style="color:var(--muted)">${t('Peynirsiz')}</li>`}
-      ${order.toppings.map(t => `<li>${toppingIcon(t)}${TOP_TR[t]}</li>`).join('')}`}</ul></div>`;
+      <li>${artImg(`sauce-${order.sauce}`)}${SAUCE_TR[order.sauce]}</li>
+      ${order.cheese ? `<li>${artImg('cheese')}${t('Peynir')}</li>` : `<li style="color:var(--muted)">${t('Peynirsiz')}</li>`}
+      ${order.toppings.map(t => `<li>${artImg(t)}${TOP_TR[t]}</li>`).join('')}`}</ul></div>`;
 
   const draw = (fresh = '') => {
     $('.pizza-big').innerHTML = pizzaSVG(pz, false, fresh);
@@ -670,7 +665,7 @@ function pizza({ level, special }) {
 // ---------------- simon (Sırayla Hatırla) ----------------
 function simon({ level, special }) {
   const cfg = special ? SIMON_ENDLESS : simonLevel(level);
-  const pics = shuffle(Object.keys(PICTURES)).slice(0, cfg.pads);
+  const pics = shuffle(PICTURES).slice(0, cfg.pads);
   const cols = cfg.pads === 4 ? 2 : 3;
   let seq = [], idx = 0, mistakes = 0, lock = true, dead = false;
   const timers = [];
@@ -679,13 +674,13 @@ function simon({ level, special }) {
 
   app.innerHTML = `
     <div class="hud">${backBtn()}
-      ${stat(special ? 'star' : 'flag', '#845ef7', special ? t('Mod') : t('Bölüm'), '', special ? '∞' : level)}
-      ${stat('steps', '#22b8cf', t('Adım'), 'st')}
-      ${stat(special ? 'cup' : 'heart', special ? '#f2b70c' : '#ff5a7a', special ? t('Rekor') : t('Can'), 'lf')}
+      ${stat(special ? 'star' : 'flag', '#2b8a8f', special ? t('Mod') : t('Bölüm'), '', special ? '∞' : level)}
+      ${stat('steps', '#3f8fbd', t('Adım'), 'st')}
+      ${stat(special ? 'cup' : 'heart', special ? '#f2b70c' : '#c8322b', special ? t('Rekor') : t('Can'), 'lf')}
     </div>
     <div class="simon-status h" id="say"></div>
     <div class="board-wrap simon-wrap"><div class="pads" style="--cols:${cols};--ratio:${cols / (cfg.pads / cols)}">${pics.map((p, i) => `
-      <button class="pad" data-i="${i}" style="--c:${PAD_COLORS[i]}" aria-label="${t('Kutu {n}', { n: i + 1 })}">${pictureSVG(p)}</button>`).join('')}</div></div>`;
+      <button class="pad" data-i="${i}" style="--c:${PAD_COLORS[i]}" aria-label="${t('Kutu {n}', { n: i + 1 })}">${artImg(p)}</button>`).join('')}</div></div>`;
   wireBack();
   const $ = s => app.querySelector(s);
   const pads = [...app.querySelectorAll('.pad')];
@@ -750,27 +745,22 @@ function paint({ level, special }) {
 
   app.innerHTML = `
     <div class="hud">${backBtn()}
-      ${stat(special ? 'star' : 'flag', '#845ef7', special ? t('Mod') : t('Bölüm'), '', special ? '∞' : level)}
-      ${stat('drop', '#ff7a45', t('Renk'), 'pc')}
-      ${stat(special ? 'clock' : 'heart', special ? '#13b5a9' : '#ff5a7a', special ? t('Süre') : t('Can'), 'pl')}
+      ${stat(special ? 'star' : 'flag', '#2b8a8f', special ? t('Mod') : t('Bölüm'), '', special ? '∞' : level)}
+      ${stat('drop', '#dc5a3e', t('Renk'), 'pc')}
+      ${stat(special ? 'clock' : 'heart', special ? '#2b8a8f' : '#c8322b', special ? t('Süre') : t('Can'), 'pl')}
     </div>
     <div class="target panel"></div>
     <div class="bowl-area">
       <div class="bowl">
-        <svg viewBox="0 0 220 150" aria-hidden="true">
-          <ellipse cx="110" cy="142" rx="70" ry="7" fill="#3b1f5c33"/>
-          <path d="M14 52h192c0 50-40 88-96 88S14 102 14 52z" fill="#fff"/>
-          <path d="M14 52h192c0 50-40 88-96 88S14 102 14 52z" fill="none" stroke="#3b1f5c1f" stroke-width="3"/>
-          <ellipse cx="110" cy="52" rx="96" ry="24" fill="#f1e8f8" stroke="#e2d3ef" stroke-width="3"/>
-          <ellipse id="liquid" cx="110" cy="56" rx="84" ry="18" fill="transparent"/>
-          <ellipse cx="80" cy="50" rx="18" ry="4" fill="#fff" opacity=".35"/>
-          <path d="M40 70q4 30 30 46" stroke="#f1e8f8" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <svg viewBox="8 122 624 396" aria-hidden="true">
+          <image href="art/bowl.webp" width="640" height="640"/>
+          <ellipse id="liquid" cx="320" cy="234" rx="264" ry="66" fill="transparent"/>
         </svg>
       </div>
       <div class="drops" id="drops"></div>
       <div class="near"><div class="near-bar"><i id="nearbar"></i></div><b id="neartext" class="h"></b></div>
     </div>
-    <div class="tubes panel">${PAINTS.map(p => `<button class="tube" data-p="${p}" aria-label="${PAINT_TR[p]}">${potSVG(PAINT_HEX[p])}<small>${PAINT_TR[p]}</small></button>`).join('')}</div>
+    <div class="tubes panel">${PAINTS.map(p => `<button class="tube" data-p="${p}" aria-label="${PAINT_TR[p]}">${artImg(`jar-${p}`)}<small>${PAINT_TR[p]}</small></button>`).join('')}</div>
     <div class="actions-row three"><button class="btn sq" id="undo" aria-label="${t('Geri al')}">${CI.undo}</button><button class="btn sq" id="empty" aria-label="${t('Boşalt')}">${CI.trash}</button><button class="btn primary" id="check">${CI.check}${t('Kontrol et')}</button></div>`;
   wireBack();
   const $ = s => app.querySelector(s);
@@ -858,7 +848,7 @@ function paint({ level, special }) {
 document.documentElement.lang = lang();
 document.body.dataset.scene = 'town';
 applyBack();
-scheduleReminders(!!dailyState().chest);
+scheduleReminders(!!dailyState().chest, true);
 history.replaceState({}, '');
 stack.push(home);
 home();

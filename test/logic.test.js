@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { LEVELS, makeDeck, memoryLevel, rushBoard, memoryStars, pizzaLevel, endlessOrder, makeOrder, samePizza, pizzaStars, unlocked } from '../src/logic.js';
 import { PICTURES } from '../src/art.js';
 
-const pics = Object.keys(PICTURES);
+const pics = PICTURES;
 const fitsGrid = (cfg, tag) => {
   const deck = makeDeck(pics, cfg.pairs);
   assert.equal(deck.length, cfg.pairs * 2, tag);

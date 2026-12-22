@@ -10,7 +10,7 @@
 <p align="center">
   <img alt="Android" src="https://img.shields.io/badge/Android-Capacitor%209-3DDC84?logo=android&logoColor=white">
   <img alt="Vite" src="https://img.shields.io/badge/Vite-build-646CFF?logo=vite&logoColor=white">
-  <img alt="No ads" src="https://img.shields.io/badge/ads-none-845EF7">
+  <img alt="No ads" src="https://img.shields.io/badge/ads-none-1D5A60">
   <img alt="Languages" src="https://img.shields.io/badge/languages-EN%20%7C%20TR-0B0E13">
 </p>
 
@@ -45,7 +45,7 @@
 
 - **Rules without the DOM.** `src/logic.js` holds the pure game rules (level sizes, pizza orders, color mixes, sequences) and `test/logic.test.js` checks them with `npm test`.
 - **A recorded voice, not robot TTS.** Every sentence in `src/phrases.js` is recorded once in Turkish and English by `tools/voice.mjs` (Gemini TTS) and shipped as MP3s in `public/voice/`. Device text-to-speech is only the fallback.
-- **Drawn in code.** Characters, cards and the kitty's outfits are SVG built in `src/art.js`; no image assets to keep in sync.
+- **Painted art.** Scenes, the kitty's outfits, card pictures and backs, pizza layers and boards are gouache-style images made in Google Flow and cut into WebPs by `tools/slice-art.py`; only the small UI icons are SVG.
 - **Store-ready.** Language follows the phone, daily reminders through local notifications, and store screenshots rendered by `tools/store-shots.mjs`.
 
 ## Project layout
@@ -54,12 +54,12 @@
 src/
   main.js        screens, games, rewards
   logic.js       pure game rules (tested)
-  art.js         SVG characters, cards and outfits
+  art.js         painted picture lists and the layered pizza
   phrases.js     every spoken sentence, TR + EN
   voice.js       plays recorded clips, falls back to device TTS
   i18n.js        UI text, TR + EN
   notify.js      daily reminders
-tools/           voice recording and store screenshot scripts
+tools/           voice recording, art slicing and store screenshot scripts
 store/           store listings and graphics
 privacy/         privacy policy page
 test/            logic tests

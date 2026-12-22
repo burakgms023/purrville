@@ -4,7 +4,7 @@
 import { Capacitor } from '@capacitor/core';
 import { AppUpdate, AppUpdateAvailability } from '@capawesome/capacitor-app-update';
 import { t } from './i18n.js';
-import { catSVG } from './art.js';
+import { catImg } from './art.js';
 
 export async function forceUpdate() {
   if (Capacitor.getPlatform() !== 'android') return;
@@ -15,7 +15,7 @@ export async function forceUpdate() {
   } catch (e) { return; }
   const el = document.createElement('div');
   el.id = 'mustUpdate';
-  el.innerHTML = '<div class="upd-cat">' + catSVG() + '</div><h2></h2><p></p><button class="btn primary"></button>';
+  el.innerHTML = '<div class="upd-cat">' + catImg() + '</div><h2></h2><p></p><button class="btn primary"></button>';
   el.querySelector('h2').textContent = t('Güncelleme gerekli');
   el.querySelector('p').textContent = t("Oyunun yeni sürümü çıktı. Oynamaya devam etmek için Play Store'dan güncelle.");
   el.querySelector('button').textContent = t('Güncelle');

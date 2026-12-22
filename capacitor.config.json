@@ -2,16 +2,16 @@
   "appId": "com.purrville.kids",
   "appName": "Purrville",
   "webDir": "dist",
-  "backgroundColor": "#0d1220",
+  "backgroundColor": "#8FCFCA",
   "plugins": {
     "LocalNotifications": {
       "smallIcon": "ic_stat_purrville",
-      "iconColor": "#845EF7"
+      "iconColor": "#CF4327"
     },
     "SplashScreen": {
       "launchShowDuration": 1500,
       "launchAutoHide": true,
-      "backgroundColor": "#8E4FDC"
+      "backgroundColor": "#6FC1BC"
     }
   }
 }

@@ -31,7 +31,7 @@ const SHOTS = {
   ],
 };
 
-const page = (lang, img, eyebrow, title, dark) => `<!DOCTYPE html><html lang="${lang}"><head><style>
+const page = (lang, img, eyebrow, title, dark) => `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><style>
 @font-face{font-family:F;font-weight:800;src:url(${font('latin-ext-800')});unicode-range:U+0100-02AF}
 @font-face{font-family:F;font-weight:800;src:url(${font('latin-800')})}
 @font-face{font-family:F;font-weight:600;src:url(${font('latin-ext-600')});unicode-range:U+0100-02AF}
@@ -39,14 +39,14 @@ const page = (lang, img, eyebrow, title, dark) => `<!DOCTYPE html><html lang="${
 *{margin:0;box-sizing:border-box}
 body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:F,sans-serif;
   background:${dark
-    ? 'radial-gradient(900px 700px at 50% 100%,#7b45c4 0%,transparent 70%),linear-gradient(180deg,#2a1840,#4a2675)'
-    : 'radial-gradient(700px 520px at 0% 0%,#d9c6ff 0%,transparent 70%),radial-gradient(700px 600px at 100% 100%,#bdeee9 0%,transparent 70%),linear-gradient(180deg,#f4eeff,#ffffff 60%)'}}
+    ? '#17474d'
+    : '#bfe3dd'}}
 .text{position:absolute;left:0;right:0;text-align:center;${dark ? 'bottom:170px' : 'top:150px'}}
-.eyebrow{font-weight:600;font-size:34px;letter-spacing:.08em;text-transform:uppercase;color:${dark ? '#7ff0e6' : '#13b5a9'};margin-bottom:22px}
-h1{font-weight:800;font-size:96px;line-height:1.06;color:${dark ? '#fff' : '#2a1840'};letter-spacing:-.025em}
+.eyebrow{font-weight:600;font-size:34px;letter-spacing:.08em;text-transform:uppercase;color:${dark ? '#efb73e' : '#b8401f'};margin-bottom:22px}
+h1{font-weight:800;font-size:96px;line-height:1.06;color:${dark ? '#fffdf7' : '#17343a'};letter-spacing:-.025em}
 .phone{position:absolute;left:50%;width:720px;transform:translateX(-50%);${dark ? 'top:-150px' : 'top:560px'};
-  padding:20px;border-radius:104px;background:#1b1325;
-  box-shadow:0 0 0 4px #3a2c4a,0 50px 90px rgba(42,24,64,${dark ? '.6' : '.28'})}
+  padding:20px;border-radius:104px;background:#12282c;
+  box-shadow:0 0 0 4px #2f5258,0 50px 90px rgba(23,52,58,${dark ? '.6' : '.28'})}
 .screen{border-radius:86px;overflow:hidden;position:relative;background:var(--top)}
 .bar{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 58px;font:600 28px F;color:var(--ink)}
 .cam{position:absolute;top:18px;left:50%;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#0d0912}
@@ -64,7 +64,7 @@ const im=document.querySelector('img');
 im.decode().then(()=>{const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');
   x.drawImage(im,540,4,1,1,0,0,1,1);const [r,g,b]=x.getImageData(0,0,1,1).data;
   document.body.style.setProperty('--top','rgb('+r+','+g+','+b+')');
-  document.body.style.setProperty('--ink',(r*299+g*587+b*114)/1000>150?'#2a1840':'#ffffff');
+  document.body.style.setProperty('--ink',(r*299+g*587+b*114)/1000>150?'#17343a':'#ffffff');
   document.title='ready';});
 </script></body></html>`;
 
@@ -87,4 +87,17 @@ for (const [lang, list] of Object.entries(SHOTS)) {
     console.log(lang, name);
   }
 }
+
+// feature graphic: painted town, the game's logo font and the kitten
+const url = p => pathToFileURL(path.resolve(p)).href;
+await tab.setViewport({ width: 1024, height: 500 });
+const feature = path.join(root, 'feature.html');
+fs.writeFileSync(feature, `<style>@font-face{font-family:G;src:url(${url('node_modules/@fontsource/grandstander/files/grandstander-latin-800-normal.woff2')})}
+*{margin:0}body{width:1024px;height:500px;overflow:hidden;position:relative;background:url(${url('store/art/town-wide.webp')}) center 70%/cover}
+h1{position:absolute;left:318px;top:84px;font:800 94px/1 G;color:#17343a}img{position:absolute;left:36px;bottom:-24px;width:300px}</style>
+<h1>Purrville</h1><img src="${url('store/art/cat.webp')}">`);
+await tab.goto(pathToFileURL(feature).href);
+await tab.evaluate(() => document.fonts.ready);
+await tab.screenshot({ path: path.join(root, 'feature-1024x500.png') });
+fs.rmSync(feature);
 await browser.close();

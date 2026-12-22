@@ -9,19 +9,19 @@ Hafıza, pizza, renk ve sıra oyunları! 5-7 yaş için ücretsiz, sesli ve rekl
 ## Tam açıklama
 Purrville'e hoş geldin! Sevimli kedimizin kasabasında dört eğitici oyun seni bekliyor. 5, 6 ve 7 yaşındaki çocuklar için hazırlandı. Tüm talimatlar sesli anlatılır, bu yüzden henüz okuma bilmeyen çocuklar da kolayca oynayabilir.
 
-🃏 HAFIZA KARTLARI
+HAFIZA KARTLARI
 Resimlere iyi bak, kartlar kapanınca aynı iki resmi bul. Hafıza ve dikkat gelişir.
 
-🍕 PİZZA ATÖLYESİ
+PİZZA ATÖLYESİ
 Fişteki siparişi oku ya da dinle: sos, peynir ve malzemeleri koy, pizzayı fırına ver. Sıralama ve dikkat gelişir.
 
-🎨 RENK SİHİRBAZI
+RENK SİHİRBAZI
 Kırmızı, sarı, mavi ve beyaz boyaları karıştır, istenen rengi bul. Ana renkler, ara renkler ve renk karıştırma öğrenilir.
 
-🔢 SIRAYLA HATIRLA
+SIRAYLA HATIRLA
 Yanan resimleri izle, sonra aynı sırayla dokun. Kısa süreli hafıza ve odaklanma gelişir.
 
-⭐ NEDEN AİLELER SEVİYOR?
+NEDEN AİLELER SEVİYOR?
 • Tamamen ücretsiz: reklam yok, satın alma yok
 • Tüm talimatlar sesli: okumayı bilmeyen çocuklar için uygun
 • İlk bölümlerde süre ve kaybetme yok, çocuk asla hayal kırıklığına uğramaz

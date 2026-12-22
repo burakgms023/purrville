@@ -9,19 +9,19 @@ Memory, pizza, color and sequence games for ages 5-7. Free, spoken and ad-free!
 ## Full description
 Welcome to Purrville! Four learning games are waiting in our cheerful kitty's town, made for children aged 5, 6 and 7. Every instruction is spoken aloud, so kids who can't read yet can play on their own.
 
-🃏 MEMORY CARDS
+MEMORY CARDS
 Look closely at the pictures, then find the matching pairs when the cards close. Builds memory and attention.
 
-🍕 PIZZA KITCHEN
+PIZZA KITCHEN
 Read or listen to the order: add the sauce, cheese and toppings, then bake it! Builds attention to detail and following instructions.
 
-🎨 COLOR WIZARD
+COLOR WIZARD
 Mix red, yellow, blue and white paint to make the color on the card. Kids learn primary colors, secondary colors and color mixing.
 
-🔢 LIGHT CHASE
+LIGHT CHASE
 Watch the pictures light up, then tap them in the same order. Builds short-term memory and focus.
 
-⭐ WHY PARENTS LOVE IT
+WHY PARENTS LOVE IT
 • Completely free: no ads, no purchases
 • Every instruction is spoken, perfect for pre-readers
 • No timers and no losing in the first levels, so nobody ends up in tears

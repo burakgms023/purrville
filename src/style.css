@@ -133,7 +133,7 @@ body[data-scene=kitchen] { background: #f3e6cf url('./assets/kitchen.webp') cent
 .ticket li { display: flex; align-items: center; gap: 6px; }
 .ticket li svg, .ticket li img { width: 18px; height: 18px; }
 .table { flex: 1; min-height: 0; display: grid; place-items: center; position: relative; container-type: size; }
-.pizza-big { width: min(78vw, 94cqh, 360px); aspect-ratio: 1; padding: 9%; border-radius: 50%; background: var(--board-bg, #c98b4f) center / 100% 100%; box-shadow: 0 14px 30px #17343a55; }
+.pizza-big { width: min(78vw, 94cqh, 360px); height: min(78vw, 94cqh, 360px); padding: 9%; border-radius: 50%; background: var(--board-bg, #c98b4f) center / 100% 100%; box-shadow: 0 14px 30px #17343a55; }
 .pizza-big svg { width: 100%; height: 100%; }
 .pizza-big.bake { animation: bake .76s cubic-bezier(.45,0,.3,1); }
 @keyframes bake {

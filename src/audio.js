@@ -8,6 +8,7 @@ export const sound = {
 function tone(freq, dur = 0.12, type = 'sine', vol = 0.15, delay = 0, slideTo) {
   if (!sound.on) return;
   ctx ??= new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state !== 'running') ctx.resume(); // iPhone pauses it when the player leaves and comes back
   const t = ctx.currentTime + delay;
   const o = ctx.createOscillator(), g = ctx.createGain();
   o.type = type; o.frequency.setValueAtTime(freq, t);

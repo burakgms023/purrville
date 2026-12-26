@@ -2,7 +2,7 @@
 #   python tools/slice-art.py <folder with town.jpg kitchen.jpg and the sheets below as jpg>
 # Needs opencv-python, numpy, pillow.
 import os, sys, cv2, numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageFilter
 
 src, out = sys.argv[1], 'public/art'
 SHEETS = {
@@ -102,14 +102,13 @@ fade = np.clip((R - 1 - np.maximum(abs(xx), abs(yy))) / 5, 0, 1) * 255  # soft e
 Image.fromarray(np.dstack([still, fade]).astype('uint8')).save('src/assets/mill.webp', quality=92)
 Image.fromarray(np.dstack([town[box], sails[box][..., 0]])).save('src/assets/sails.webp', quality=92)
 
-# ---- brand: launcher icons, launch screen, notification picture, store icon ----
+# ---- brand: launcher icons, notification picture, store icon (launch screen: splash.py) ----
 RES, SKY = 'android/app/src/main/res', '#6FC1BC'
 _, rgb, a = key(f'{src}/portrait.jpg')
 cat = Image.fromarray(np.dstack([rgb, a * 255]).astype('uint8'))
 cat = cat.crop(cat.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox())
 cat.putalpha(cat.getchannel('A').filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(1)))  # trims the pink rim
 wide = Image.open(f'{src}/town-wide.jpg').convert('RGB')
-tall = Image.open(f'{src}/town.jpg').convert('RGB')
 os.makedirs('store/art', exist_ok=True)
 cat.save('store/art/cat.webp', quality=90)
 wide.save('store/art/town-wide.webp', quality=86)
@@ -133,13 +132,5 @@ for dpi, k in {'mdpi': 1, 'hdpi': 1.5, 'xhdpi': 2, 'xxhdpi': 3, 'xxxhdpi': 4}.it
         im = icon(512)
         im.putalpha(m)
         im.resize((round(48 * k),) * 2, Image.LANCZOS).save(f'{d}/{name}.png')
-for folder, size in {
-    'drawable': (480, 320), 'drawable-land-mdpi': (480, 320), 'drawable-land-hdpi': (800, 480), 'drawable-land-xhdpi': (1280, 720),
-    'drawable-land-xxhdpi': (1600, 960), 'drawable-land-xxxhdpi': (1920, 1280), 'drawable-port-mdpi': (320, 480), 'drawable-port-hdpi': (480, 800),
-    'drawable-port-xhdpi': (720, 1280), 'drawable-port-xxhdpi': (960, 1600), 'drawable-port-xxxhdpi': (1280, 1920)}.items():
-    w, h = size
-    cw = min(w * .56, h * .5)
-    os.makedirs(f'{RES}/{folder}', exist_ok=True)
-    with_cat(ImageOps.fit(tall if h > w else wide, size, Image.LANCZOS), cw, h - cw * cat.height / cat.width * .93).save(f'{RES}/{folder}/splash.webp', quality=84)
 os.makedirs(f'{RES}/drawable-nodpi', exist_ok=True)
 icon(256).convert('RGB').save(f'{RES}/drawable-nodpi/notif_cat.webp', quality=88)

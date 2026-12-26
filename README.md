@@ -59,7 +59,7 @@ src/
   voice.js       plays recorded clips, falls back to device TTS
   i18n.js        UI text, TR + EN
   notify.js      daily reminders
-tools/           voice recording, art slicing and store screenshot scripts
+tools/           voice recording, art slicing, launch screen and store screenshot scripts
 store/           store listings and graphics
 privacy/         privacy policy page
 test/            logic tests
